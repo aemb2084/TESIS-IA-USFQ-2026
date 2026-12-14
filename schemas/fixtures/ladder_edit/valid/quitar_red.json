@@ -1,0 +1,97 @@
+{
+  "possible": true,
+  "explanation": "El motor se activa en la misma red del retardo y se quitó la tercera.",
+  "changed_networks": [
+    2
+  ],
+  "added_networks": [],
+  "removed_networks": [
+    3
+  ],
+  "block": {
+    "name": "Motor_Retardo",
+    "description": "Arranque y paro de un motor con retardo de 5 s a la conexión.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Motor",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Enclavado",
+          "type": "BOOL"
+        },
+        {
+          "name": "Retardo",
+          "type": "TIMER"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Enclavamiento",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Enclavado"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Enclavado"
+          }
+        ]
+      },
+      {
+        "title": "Retardo de 5 s",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Enclavado"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Retardo",
+            "preset_ms": 5000
+          },
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      }
+    ]
+  }
+}

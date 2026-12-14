@@ -1,0 +1,71 @@
+{
+  "capability": "c5",
+  "version": "0.25.1",
+  "model": "qwen2.5-coder:32b",
+  "date": "2026-11-23T14:35:02Z",
+  "config": "C",
+  "repetition": 1,
+  "max_iterations": 5,
+  "candidates": 3,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 1,
+    "passed": 0,
+    "compiled": 1,
+    "functional_passed": 0,
+    "first_attempt": 0,
+    "mean_iterations": null,
+    "rejections_by_source": {
+      "contract": 0,
+      "verifier": 0,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 5
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-logix-01",
+      "problem": "c5-01",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 2 «Motor» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "proposals": 14,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 2
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 3
+        }
+      ],
+      "seconds": 1843.32,
+      "cost_usd": 0.0
+    }
+  ]
+}

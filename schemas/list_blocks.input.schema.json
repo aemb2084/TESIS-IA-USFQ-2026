@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/list_blocks.input.schema.json",
+  "title": "list_blocks input",
+  "description": "Input of the list_blocks tool of mcp-tia and mcp-logix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_path"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    },
+    "project_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project file (.ap20 or .ACD)."
+    }
+  }
+}

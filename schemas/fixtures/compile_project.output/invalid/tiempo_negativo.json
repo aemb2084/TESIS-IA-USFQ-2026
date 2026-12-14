@@ -1,0 +1,9 @@
+{
+  "expected_path": "/elapsed_s",
+  "instance": {
+    "success": true,
+    "errors": [],
+    "warnings": [],
+    "elapsed_s": -1
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "c4-02",
+  "capability": "c4",
+  "kind": "condicion",
+  "title": "Giro hacia atrás a impulsos",
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "start_from": "c5-02",
+  "prompt": "En Inversion_Giro, el giro hacia atrás ya no debe quedar enclavado: debe funcionar solo mientras se mantiene pulsado Atras. El giro hacia adelante queda como está.",
+  "block": {
+    "name": "Inversion_Giro",
+    "description": "Inversión de giro de un motor con enclavamiento cruzado.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Adelante",
+          "type": "BOOL"
+        },
+        {
+          "name": "Atras",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Giro_Adelante",
+          "type": "BOOL"
+        },
+        {
+          "name": "Giro_Atras",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Giro hacia adelante",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Adelante"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Giro_Adelante"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Giro_Atras"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Giro_Adelante"
+          }
+        ]
+      },
+      {
+        "title": "Giro hacia atrás",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Atras"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Giro_Atras"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Giro_Adelante"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Giro_Atras"
+          }
+        ]
+      }
+    ]
+  },
+  "unchanged_networks": [
+    1
+  ],
+  "wrong_fails": "collateral",
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Se pulsa Adelante",
+        "advance_ms": 100,
+        "inputs": {
+          "Adelante": true
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta: sigue enclavado",
+        "advance_ms": 200,
+        "inputs": {
+          "Adelante": false
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Atras con el motor girando adelante: sin efecto",
+        "advance_ms": 200,
+        "inputs": {
+          "Atras": true
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta Atras y se pulsa Paro",
+        "advance_ms": 100,
+        "inputs": {
+          "Atras": false,
+          "Paro": true
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta Paro y se pulsa Atras",
+        "advance_ms": 100,
+        "inputs": {
+          "Paro": false,
+          "Atras": true
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": true
+        }
+      },
+      {
+        "note": "Se suelta Atras: se detiene",
+        "advance_ms": 100,
+        "inputs": {
+          "Atras": false
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Adelante se sigue enclavando",
+        "advance_ms": 100,
+        "inputs": {
+          "Adelante": true
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta",
+        "advance_ms": 100,
+        "inputs": {
+          "Adelante": false
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      }
+    ]
+  }
+}

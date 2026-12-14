@@ -1,0 +1,33 @@
+{
+  "name": "Escalar_FC",
+  "kind": "function",
+  "language": "SCL",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Crudo",
+        "type": "Int"
+      },
+      {
+        "name": "Minimo",
+        "type": "Real"
+      },
+      {
+        "name": "Maximo",
+        "type": "Real"
+      }
+    ],
+    "outputs": [],
+    "statics": []
+  },
+  "block": null,
+  "networks": [
+    {
+      "index": 1,
+      "status": "unsupported",
+      "reason": "El bloque está en SCL; solo se convierte Ladder.",
+      "source": "IF #Crudo < 0 THEN\n    #Escalar_FC := #Minimo;\nEND_IF;"
+    }
+  ],
+  "errors": []
+}

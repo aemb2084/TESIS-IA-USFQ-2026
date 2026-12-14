@@ -1,0 +1,124 @@
+{
+  "name": "Motor_Arranque_Paro",
+  "kind": "function_block",
+  "language": "LAD",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Arranque",
+        "type": "BOOL"
+      },
+      {
+        "name": "Paro",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Motor",
+        "type": "BOOL"
+      }
+    ],
+    "statics": []
+  },
+  "block": {
+    "name": "Motor_Arranque_Paro",
+    "description": "Arranque y paro de un motor con enclavamiento.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Motor",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Enclavamiento del motor",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Motor"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      }
+    ]
+  },
+  "networks": [
+    {
+      "index": 1,
+      "status": "converted",
+      "network": {
+        "title": "Enclavamiento del motor",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Motor"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "status": "empty"
+    }
+  ],
+  "errors": []
+}

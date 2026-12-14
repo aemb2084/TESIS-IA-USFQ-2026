@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/project_model.schema.json",
+  "title": "project_model",
+  "description": "Neutral model of a project: one controller in one local rack, its I/O modules and one tag per channel. mcp-dominio produces it; mcp-tia and mcp-logix translate it deterministically. The language model never writes SimaticML or L5X.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_name",
+    "controller",
+    "rack",
+    "modules",
+    "tags"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38."
+    },
+    "project_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+    },
+    "controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_ref",
+        "firmware",
+        "ip"
+      ],
+      "properties": {
+        "catalog_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firmware": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ip": {
+          "type": "string",
+          "pattern": "^((25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])$"
+        }
+      }
+    },
+    "rack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_ref",
+        "slots"
+      ],
+      "properties": {
+        "catalog_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slots": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "catalog_ref",
+          "kind",
+          "channels"
+        ],
+        "properties": {
+          "slot": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "catalog_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "DI",
+              "DO",
+              "AI",
+              "AO"
+            ]
+          },
+          "channels": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "firmware": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional; when absent the platform server uses the newest version of the installed catalog."
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "slot",
+          "channel",
+          "reserve"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+          },
+          "kind": {
+            "enum": [
+              "DI",
+              "DO",
+              "AI",
+              "AO"
+            ]
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "channel": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reserve": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

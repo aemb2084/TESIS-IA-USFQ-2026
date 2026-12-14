@@ -1,0 +1,205 @@
+{
+  "id": "c4-01",
+  "capability": "c4",
+  "kind": "parametro",
+  "title": "Otro tiempo de cambio en el arranque estrella-triángulo",
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "start_from": "c5-05",
+  "prompt": "En Estrella_Triangulo, el cambio de estrella a triángulo debe hacerse a los 8 segundos y no a los 5.",
+  "block": {
+    "name": "Estrella_Triangulo",
+    "description": "Arranque estrella-triángulo con cambio a los 5 s.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Linea",
+          "type": "BOOL"
+        },
+        {
+          "name": "Estrella",
+          "type": "BOOL"
+        },
+        {
+          "name": "Triangulo",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Cambio",
+          "type": "TIMER"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Contactor de línea",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Linea"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Linea"
+          }
+        ]
+      },
+      {
+        "title": "Tiempo en estrella",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Linea"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Cambio",
+            "preset_ms": 5000
+          }
+        ]
+      },
+      {
+        "title": "Contactor de estrella",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Linea"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Cambio.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Estrella"
+          }
+        ]
+      },
+      {
+        "title": "Contactor de triángulo",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Linea"
+          },
+          {
+            "instruction": "NO",
+            "operand": "Cambio.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Triangulo"
+          }
+        ]
+      }
+    ]
+  },
+  "unchanged_networks": [
+    1,
+    3,
+    4
+  ],
+  "wrong_fails": "simulation",
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Se pulsa Arranque",
+        "advance_ms": 200,
+        "inputs": {
+          "Arranque": true
+        },
+        "expected": {
+          "Linea": true,
+          "Estrella": true,
+          "Triangulo": false
+        }
+      },
+      {
+        "note": "A los 7,5 s sigue en estrella",
+        "advance_ms": 7300,
+        "inputs": {
+          "Arranque": false
+        },
+        "expected": {
+          "Linea": true,
+          "Estrella": true,
+          "Triangulo": false
+        }
+      },
+      {
+        "note": "Pasan los 8 s: triángulo",
+        "advance_ms": 800,
+        "inputs": {},
+        "expected": {
+          "Linea": true,
+          "Estrella": false,
+          "Triangulo": true
+        }
+      },
+      {
+        "note": "Paro",
+        "advance_ms": 100,
+        "inputs": {
+          "Paro": true
+        },
+        "expected": {
+          "Linea": false,
+          "Estrella": false,
+          "Triangulo": false
+        }
+      },
+      {
+        "note": "Nuevo arranque: otra vez en estrella",
+        "advance_ms": 1000,
+        "inputs": {
+          "Paro": false,
+          "Arranque": true
+        },
+        "expected": {
+          "Linea": true,
+          "Estrella": true,
+          "Triangulo": false
+        }
+      }
+    ]
+  }
+}

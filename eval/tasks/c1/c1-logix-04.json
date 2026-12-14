@@ -1,0 +1,14 @@
+{
+  "id": "c1-logix-04",
+  "platform": "logix",
+  "prompt": "Proyecto Horno_Tratamiento para un ControlLogix: 6 entradas analógicas y 6 salidas analógicas, más 10 % de reserva. No hay señales digitales.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 0,
+      "DO": 0,
+      "AI": 7,
+      "AO": 7
+    }
+  }
+}

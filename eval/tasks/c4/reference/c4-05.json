@@ -1,0 +1,95 @@
+{
+  "possible": true,
+  "explanation": "La luz pasa a 2 s encendida y 0,5 s apagada.",
+  "changed_networks": [
+    1,
+    2
+  ],
+  "added_networks": [],
+  "removed_networks": [],
+  "block": {
+    "name": "Intermitente",
+    "description": "Luz intermitente: 2 s encendida y 0,5 s apagada.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Habilitar",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Luz",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Tiempo_Encendida",
+          "type": "TIMER"
+        },
+        {
+          "name": "Tiempo_Apagada",
+          "type": "TIMER"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Tiempo encendida",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Habilitar"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Tiempo_Apagada.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Tiempo_Encendida",
+            "preset_ms": 2000
+          }
+        ]
+      },
+      {
+        "title": "Tiempo apagada",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Tiempo_Encendida.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Tiempo_Apagada",
+            "preset_ms": 500
+          }
+        ]
+      },
+      {
+        "title": "Luz",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Habilitar"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Tiempo_Encendida.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Luz"
+          }
+        ]
+      }
+    ]
+  }
+}

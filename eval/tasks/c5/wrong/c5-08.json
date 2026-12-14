@@ -1,0 +1,143 @@
+{
+  "name": "Semaforo",
+  "description": "Semáforo por tiempos: verde 5 s, amarillo 2 s, rojo 4 s.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Habilitar",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Rojo",
+        "type": "BOOL"
+      },
+      {
+        "name": "Amarillo",
+        "type": "BOOL"
+      },
+      {
+        "name": "Verde",
+        "type": "BOOL"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Tiempo_Verde",
+        "type": "TIMER"
+      },
+      {
+        "name": "Tiempo_Amarillo",
+        "type": "TIMER"
+      },
+      {
+        "name": "Tiempo_Rojo",
+        "type": "TIMER"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Tiempo en verde",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Habilitar"
+        },
+        {
+          "instruction": "NC",
+          "operand": "Tiempo_Rojo.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Tiempo_Verde",
+          "preset_ms": 5000
+        }
+      ]
+    },
+    {
+      "title": "Tiempo en amarillo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Tiempo_Verde.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Tiempo_Amarillo",
+          "preset_ms": 2000
+        }
+      ]
+    },
+    {
+      "title": "Tiempo en rojo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Tiempo_Amarillo.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Tiempo_Rojo",
+          "preset_ms": 4000
+        }
+      ]
+    },
+    {
+      "title": "Luz verde",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Habilitar"
+        },
+        {
+          "instruction": "NC",
+          "operand": "Tiempo_Verde.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Verde"
+        }
+      ]
+    },
+    {
+      "title": "Luz amarilla",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Tiempo_Verde.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Amarillo"
+        }
+      ]
+    },
+    {
+      "title": "Luz roja",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Tiempo_Amarillo.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Rojo"
+        }
+      ]
+    }
+  ]
+}

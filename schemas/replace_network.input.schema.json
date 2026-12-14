@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/replace_network.input.schema.json",
+  "title": "replace_network input",
+  "description": "Input of the replace_network tool of mcp-tia and mcp-logix: replaces one network (TIA) or rung (Logix) of a block with a network of the neutral Ladder. Every other network stays as it is.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_path",
+    "block_name",
+    "index",
+    "network"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    },
+    "project_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project file (.ap20 or .ACD)."
+    },
+    "block_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "FB, FC or OB (TIA); AOI or routine (Logix)."
+    },
+    "program": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Logix only: the program of the routine, when two programs have a routine of that name."
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The index export_block gives for the network: from 1 in TIA Portal, from 0 in Studio 5000."
+    },
+    "network": {
+      "$ref": "ladder_block.schema.json#/properties/networks/items"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/compile_project.output.schema.json",
+  "title": "compile_project output",
+  "description": "Output of the compile_project tool: the result of the native compiler.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "success",
+    "errors",
+    "warnings",
+    "elapsed_s"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    },
+    "elapsed_s": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "expected_path": "/project_path",
+  "instance": {
+    "platform": "tia",
+    "project_path": ""
+  }
+}

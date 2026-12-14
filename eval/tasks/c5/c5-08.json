@@ -1,0 +1,112 @@
+{
+  "id": "c5-08",
+  "capability": "c5",
+  "level": "avanzado",
+  "title": "Semáforo por tiempos",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Semaforo. Entrada: Habilitar (BOOL, selector que se mantiene). Salidas, en este orden: Rojo (BOOL), Amarillo (BOOL) y Verde (BOOL). Mientras Habilitar es verdadero el semáforo repite este ciclo, con una sola luz encendida a la vez: Verde 5 segundos, después Amarillo 2 segundos, después Rojo 4 segundos, y vuelve a Verde. El ciclo empieza en Verde en cuanto se habilita. Con Habilitar en falso las tres luces están apagadas.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Habilitar",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Rojo",
+        "type": "BOOL"
+      },
+      {
+        "name": "Amarillo",
+        "type": "BOOL"
+      },
+      {
+        "name": "Verde",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Deshabilitado",
+        "advance_ms": 100,
+        "inputs": {},
+        "expected": {
+          "Rojo": false,
+          "Amarillo": false,
+          "Verde": false
+        }
+      },
+      {
+        "note": "A los 2,5 s: verde",
+        "advance_ms": 2500,
+        "inputs": {
+          "Habilitar": true
+        },
+        "expected": {
+          "Rojo": false,
+          "Amarillo": false,
+          "Verde": true
+        }
+      },
+      {
+        "note": "A los 6 s: amarillo",
+        "advance_ms": 3500,
+        "inputs": {},
+        "expected": {
+          "Rojo": false,
+          "Amarillo": true,
+          "Verde": false
+        }
+      },
+      {
+        "note": "A los 9 s: rojo",
+        "advance_ms": 3000,
+        "inputs": {},
+        "expected": {
+          "Rojo": true,
+          "Amarillo": false,
+          "Verde": false
+        }
+      },
+      {
+        "note": "A los 13 s: verde otra vez",
+        "advance_ms": 4000,
+        "inputs": {},
+        "expected": {
+          "Rojo": false,
+          "Amarillo": false,
+          "Verde": true
+        }
+      },
+      {
+        "note": "A los 17 s: amarillo",
+        "advance_ms": 4000,
+        "inputs": {},
+        "expected": {
+          "Rojo": false,
+          "Amarillo": true,
+          "Verde": false
+        }
+      },
+      {
+        "note": "Se deshabilita",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitar": false
+        },
+        "expected": {
+          "Rojo": false,
+          "Amarillo": false,
+          "Verde": false
+        }
+      }
+    ]
+  }
+}

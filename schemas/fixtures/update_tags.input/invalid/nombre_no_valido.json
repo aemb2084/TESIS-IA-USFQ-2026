@@ -1,0 +1,13 @@
+{
+  "expected_path": "/tags/0/new_name",
+  "instance": {
+    "platform": "tia",
+    "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ap20",
+    "tags": [
+      {
+        "name": "DI_005",
+        "new_name": "1Bomba"
+      }
+    ]
+  }
+}

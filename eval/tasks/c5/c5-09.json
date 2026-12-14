@@ -1,0 +1,125 @@
+{
+  "id": "c5-09",
+  "capability": "c5",
+  "level": "avanzado",
+  "title": "Control de nivel con histéresis",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Nivel_Histeresis para la bomba que llena un tanque. Entradas, en este orden: Nivel (REAL, nivel del tanque en porcentaje) y Habilitado (BOOL, selector). Salida: Bomba (BOOL). Con Habilitado en verdadero, la bomba arranca cuando Nivel es menor que 20.0 y sigue encendida hasta que Nivel es mayor o igual que 80.0; entre 20.0 y 80.0 la bomba conserva el estado que tenía. Con Habilitado en falso la bomba está apagada.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Nivel",
+        "type": "REAL"
+      },
+      {
+        "name": "Habilitado",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Bomba",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Habilitado con el tanque a media altura",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitado": true,
+          "Nivel": 50.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Baja del mínimo",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 19.5
+        },
+        "expected": {
+          "Bomba": true
+        }
+      },
+      {
+        "note": "Sube a media altura: sigue llenando",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 50.0
+        },
+        "expected": {
+          "Bomba": true
+        }
+      },
+      {
+        "note": "Casi lleno: sigue",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 79.9
+        },
+        "expected": {
+          "Bomba": true
+        }
+      },
+      {
+        "note": "Llega al máximo",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 80.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Baja a media altura: sigue parada",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 50.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Baja del mínimo otra vez",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 10.0
+        },
+        "expected": {
+          "Bomba": true
+        }
+      },
+      {
+        "note": "Se deshabilita",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitado": false
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Deshabilitado y vacío: sigue parada",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 5.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      }
+    ]
+  }
+}

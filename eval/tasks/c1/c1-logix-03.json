@@ -1,0 +1,14 @@
+{
+  "id": "c1-logix-03",
+  "platform": "logix",
+  "prompt": "Crea en Studio 5000 el proyecto Banda_Transportadora con 16 DI y 16 DO. Sin reserva.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 16,
+      "DO": 16,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

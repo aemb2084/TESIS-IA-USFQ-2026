@@ -1,0 +1,15 @@
+{
+  "replaced": false,
+  "index": 7,
+  "errors": [
+    {
+      "platform": "tia",
+      "location": {
+        "block": "Motor_Retardo"
+      },
+      "kind": "other",
+      "message": "El bloque Motor_Retardo no tiene la red 7; tiene 3.",
+      "original_message": ""
+    }
+  ]
+}

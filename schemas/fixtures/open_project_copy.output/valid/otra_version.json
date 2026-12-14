@@ -1,0 +1,15 @@
+{
+  "opened": false,
+  "project_path": null,
+  "controller": "",
+  "blocks": [],
+  "errors": [
+    {
+      "platform": "tia",
+      "location": {},
+      "kind": "other",
+      "message": "El proyecto es de otra versión de TIA Portal (.ap19). Ábralo y actualícelo usted a V20; el agente no migra proyectos.",
+      "original_message": ""
+    }
+  ]
+}

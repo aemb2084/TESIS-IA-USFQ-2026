@@ -1,0 +1,54 @@
+{
+  "capability": "c5",
+  "version": "0.24.2",
+  "model": "qwen2.5-coder:7b",
+  "date": "2026-11-22T18:43:47Z",
+  "config": "B",
+  "repetition": 1,
+  "max_iterations": 5,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 1,
+    "passed": 0,
+    "compiled": 0,
+    "functional_passed": 0,
+    "first_attempt": 0,
+    "mean_iterations": null,
+    "rejections_by_source": {
+      "contract": 0,
+      "verifier": 2,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-tia-01",
+      "problem": "c5-01",
+      "platform": "tia",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El operando «Arranque_Memory» no está declarado en la interfaz del bloque.",
+      "iterations": 3,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 2
+        }
+      ],
+      "seconds": 430.56,
+      "cost_usd": 0.0
+    }
+  ]
+}

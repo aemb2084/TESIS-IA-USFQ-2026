@@ -1,0 +1,12 @@
+{
+  "expected_path": "/tags/0",
+  "instance": {
+    "platform": "logix",
+    "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ACD",
+    "tags": [
+      {
+        "name": "DI_005"
+      }
+    ]
+  }
+}

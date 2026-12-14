@@ -1,0 +1,8 @@
+{
+  "expected_path": "/closed",
+  "instance": {
+    "closed": "yes",
+    "project_path": null,
+    "errors": []
+  }
+}

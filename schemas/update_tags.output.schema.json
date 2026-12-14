@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/update_tags.output.schema.json",
+  "title": "update_tags output",
+  "description": "Output of the update_tags tool. What the platform could not write is listed in not_updated with a manual instruction, never omitted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updated",
+    "not_updated",
+    "errors"
+  ],
+  "properties": {
+    "updated": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "new_name",
+          "renamed",
+          "commented"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The tag as it was asked for."
+          },
+          "new_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The name the tag has after the call."
+          },
+          "renamed": {
+            "type": "boolean"
+          },
+          "commented": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "not_updated": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "manual_instruction"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manual_instruction": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

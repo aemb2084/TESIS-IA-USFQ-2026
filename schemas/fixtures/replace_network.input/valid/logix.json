@@ -1,0 +1,22 @@
+{
+  "platform": "logix",
+  "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ACD",
+  "block_name": "Motor_Retardo",
+  "index": 1,
+  "network": {
+    "title": "Retardo de 8 s",
+    "conditions": [
+      {
+        "instruction": "NO",
+        "operand": "Enclavado"
+      }
+    ],
+    "outputs": [
+      {
+        "instruction": "TON",
+        "instance": "Retardo",
+        "preset_ms": 8000
+      }
+    ]
+  }
+}

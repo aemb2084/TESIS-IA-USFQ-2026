@@ -1,0 +1,212 @@
+{
+  "id": "c4-04",
+  "capability": "c4",
+  "kind": "quitar_red",
+  "title": "Sirena sin silenciamiento",
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "start_from": "c5-03",
+  "prompt": "En Alarma_Reconocimiento, la sirena ya no debe silenciarse al reconocer: debe sonar siempre que la luz de alarma esté encendida. Quita la red de la memoria de reconocimiento, que ya no hace falta. La luz de alarma queda como está.",
+  "block": {
+    "name": "Alarma_Reconocimiento",
+    "description": "Alarma con luz, sirena y reconocimiento.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Falla",
+          "type": "BOOL"
+        },
+        {
+          "name": "Reconocer",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Alarma",
+          "type": "BOOL"
+        },
+        {
+          "name": "Sirena",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Reconocida",
+          "type": "BOOL"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Luz de alarma",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Falla"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Alarma"
+                },
+                {
+                  "instruction": "NC",
+                  "operand": "Reconocer"
+                }
+              ]
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Alarma"
+          }
+        ]
+      },
+      {
+        "title": "Alarma reconocida",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Alarma"
+          },
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Reconocer"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Reconocida"
+                }
+              ]
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Reconocida"
+          }
+        ]
+      },
+      {
+        "title": "Sirena",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Alarma"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Reconocida"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Sirena"
+          }
+        ]
+      }
+    ]
+  },
+  "unchanged_networks": [
+    1
+  ],
+  "wrong_fails": "simulation",
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Sin falla",
+        "advance_ms": 50,
+        "inputs": {},
+        "expected": {
+          "Alarma": false,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Aparece la falla",
+        "advance_ms": 200,
+        "inputs": {
+          "Falla": true
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": true
+        }
+      },
+      {
+        "note": "Se pulsa Reconocer con la falla presente: la sirena sigue",
+        "advance_ms": 200,
+        "inputs": {
+          "Reconocer": true
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": true
+        }
+      },
+      {
+        "note": "Se suelta Reconocer",
+        "advance_ms": 200,
+        "inputs": {
+          "Reconocer": false
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": true
+        }
+      },
+      {
+        "note": "Desaparece la falla: siguen encendidas",
+        "advance_ms": 200,
+        "inputs": {
+          "Falla": false
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": true
+        }
+      },
+      {
+        "note": "Se pulsa Reconocer sin falla",
+        "advance_ms": 200,
+        "inputs": {
+          "Reconocer": true
+        },
+        "expected": {
+          "Alarma": false,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Se suelta",
+        "advance_ms": 100,
+        "inputs": {
+          "Reconocer": false
+        },
+        "expected": {
+          "Alarma": false,
+          "Sirena": false
+        }
+      }
+    ]
+  }
+}

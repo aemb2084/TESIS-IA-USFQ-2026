@@ -1,0 +1,19 @@
+{
+  "platform": "tia",
+  "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ap20",
+  "tags": [
+    {
+      "name": "DI_005",
+      "new_name": "Bomba_Acido_Marcha",
+      "comment": "Marcha de la bomba de ácido"
+    },
+    {
+      "name": "DO_005",
+      "comment": "Contactor de línea de la bomba de ácido"
+    },
+    {
+      "name": "DI_006",
+      "new_name": "Bomba_Acido_Paro"
+    }
+  ]
+}

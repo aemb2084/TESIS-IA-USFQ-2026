@@ -1,0 +1,133 @@
+{
+  "possible": true,
+  "explanation": "El cambio a triángulo pasa a 8 s.",
+  "changed_networks": [
+    2
+  ],
+  "added_networks": [],
+  "removed_networks": [],
+  "block": {
+    "name": "Estrella_Triangulo",
+    "description": "Arranque estrella-triángulo con cambio a los 8 s.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Linea",
+          "type": "BOOL"
+        },
+        {
+          "name": "Estrella",
+          "type": "BOOL"
+        },
+        {
+          "name": "Triangulo",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Cambio",
+          "type": "TIMER"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Contactor de línea",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Linea"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Linea"
+          }
+        ]
+      },
+      {
+        "title": "Tiempo en estrella",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Linea"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Cambio",
+            "preset_ms": 800
+          }
+        ]
+      },
+      {
+        "title": "Contactor de estrella",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Linea"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Cambio.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Estrella"
+          }
+        ]
+      },
+      {
+        "title": "Contactor de triángulo",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Linea"
+          },
+          {
+            "instruction": "NO",
+            "operand": "Cambio.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Triangulo"
+          }
+        ]
+      }
+    ]
+  }
+}

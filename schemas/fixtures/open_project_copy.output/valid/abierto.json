@@ -1,0 +1,18 @@
+{
+  "opened": true,
+  "project_path": "D:/PLC-Agent/proyectos/Linea_3-copia-20261118-153000.ACD",
+  "controller": "1756-L85E",
+  "blocks": [
+    {
+      "name": "MainProgram",
+      "kind": "program",
+      "language": ""
+    },
+    {
+      "name": "MainRoutine",
+      "kind": "routine",
+      "language": "RLL"
+    }
+  ],
+  "errors": []
+}

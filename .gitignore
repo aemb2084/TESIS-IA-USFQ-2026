@@ -1,0 +1,27 @@
+# --- Referencias técnicas con derechos de autor, solo locales ---
+INFO/
+
+# --- Secretos y configuración local ---
+.env
+*.local.toml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# --- .NET ---
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# --- Proyectos de PLC generados por pruebas y el banco ---
+eval/work/
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db

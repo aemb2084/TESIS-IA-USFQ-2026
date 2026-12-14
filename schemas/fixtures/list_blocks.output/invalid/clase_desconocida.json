@@ -1,0 +1,13 @@
+{
+  "expected_path": "/blocks/0/kind",
+  "instance": {
+    "blocks": [
+      {
+        "name": "Main",
+        "kind": "ladder",
+        "language": "LAD"
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,16 @@
+// Own reference file of TESIS-TASK-C2-FACTIBILIDAD: written by hand for this project.
+FUNCTION "Escalar_FC" : Real
+{ S7_Optimized_Access := 'TRUE' }
+   VAR_INPUT
+      Crudo : Int;
+      Minimo : Real;
+      Maximo : Real;
+   END_VAR
+
+BEGIN
+	IF #Crudo < 0 THEN
+	    #Escalar_FC := #Minimo;
+	ELSE
+	    #Escalar_FC := #Minimo + INT_TO_REAL(#Crudo) * (#Maximo - #Minimo) / 27648.0;
+	END_IF;
+END_FUNCTION

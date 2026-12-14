@@ -1,0 +1,412 @@
+{
+  "capability": "c5",
+  "version": "0.25.1",
+  "model": "qwen2.5-coder:32b",
+  "date": "2026-11-24T01:56:28Z",
+  "config": "C",
+  "repetition": 2,
+  "max_iterations": 5,
+  "candidates": 3,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 10,
+    "passed": 2,
+    "compiled": 7,
+    "functional_passed": 2,
+    "first_attempt": 0,
+    "mean_iterations": 3.5,
+    "rejections_by_source": {
+      "contract": 5,
+      "verifier": 15,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 20
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-logix-01",
+      "problem": "c5-01",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Motor» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "proposals": 13,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 2
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 2
+        }
+      ],
+      "seconds": 998.1,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-02",
+      "problem": "c5-02",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Giro_Adelante» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "proposals": 12,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 6
+        }
+      ],
+      "seconds": 1520.4,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-03",
+      "problem": "c5-03",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 2 «Alarma» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "proposals": 14,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 13
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 11
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 7
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 2
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 3
+        }
+      ],
+      "seconds": 1717.19,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-04",
+      "problem": "c5-04",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "status": "compiled",
+      "reason": "compila y pasa la simulación",
+      "iterations": 5,
+      "proposals": 14,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 3
+        }
+      ],
+      "seconds": 1378.9,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-05",
+      "problem": "c5-05",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El operando «true» no está declarado en la interfaz del bloque.",
+      "iterations": 5,
+      "proposals": 9,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 2
+        }
+      ],
+      "seconds": 2272.82,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-06",
+      "problem": "c5-06",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/1/outputs/3: {'instruction': 'MOVE', 'in': '', 'out': 'EstadoEncendido'} is not valid under any of the given schemas",
+      "iterations": 2,
+      "proposals": 3,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 714.63,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-07",
+      "problem": "c5-07",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [
+        "movimientos"
+      ],
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "status": "compiled",
+      "reason": "compila y pasa la simulación",
+      "iterations": 2,
+      "proposals": 4,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        }
+      ],
+      "seconds": 393.17,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-08",
+      "problem": "c5-08",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/3/outputs/3: {'instruction': 'RESET', 'operand': 'tiempoVerde.Q'} is not valid under any of the given schemas",
+      "iterations": 5,
+      "proposals": 13,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 9
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 8
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 5,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 3432.08,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-09",
+      "problem": "c5-09",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Bomba» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "proposals": 11,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 5
+        }
+      ],
+      "seconds": 1311.83,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-10",
+      "problem": "c5-10",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [
+        "flancos"
+      ],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 2 «Bomba_1» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "proposals": 15,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 4
+        }
+      ],
+      "seconds": 2278.35,
+      "cost_usd": 0.0
+    }
+  ]
+}

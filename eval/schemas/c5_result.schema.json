@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result file of a C5 run",
+  "description": "eval/results/c5-<date>-<config>-r<repetition>.json. The paper cites these files; they declare the product version, the model, the date and the cost. The results of C1 keep their own schema (result.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability",
+    "version",
+    "model",
+    "date",
+    "config",
+    "repetition",
+    "max_iterations",
+    "cost_usd",
+    "summary",
+    "tasks"
+  ],
+  "properties": {
+    "capability": {
+      "const": "c5"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "config": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ],
+      "description": "A = a single proposal of the model; B = the correction loop; C = the correction loop with several proposals per iteration (candidates)."
+    },
+    "repetition": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "candidates": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Proposals of the model per iteration. Files without it have one."
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tasks",
+        "passed",
+        "compiled",
+        "functional_passed",
+        "first_attempt",
+        "mean_iterations",
+        "rejections_by_source"
+      ],
+      "properties": {
+        "tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Compiled in the engineering software and passed the simulation."
+        },
+        "compiled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "functional_passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_attempt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Solved by the first proposal of the model."
+        },
+        "mean_iterations": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Over the solved tasks."
+        },
+        "rejections_by_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contract",
+            "verifier",
+            "import",
+            "compiler",
+            "simulation"
+          ],
+          "properties": {
+            "contract": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "verifier": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "import": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "compiler": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "simulation": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "problem",
+          "platform",
+          "level",
+          "uses",
+          "passed",
+          "compiled",
+          "functional_passed",
+          "status",
+          "reason",
+          "iterations",
+          "rejections",
+          "seconds",
+          "cost_usd"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^c5-(tia|logix)-[0-9]{2}$"
+          },
+          "problem": {
+            "type": "string",
+            "pattern": "^c5-[0-9]{2}$"
+          },
+          "platform": {
+            "enum": [
+              "tia",
+              "logix"
+            ]
+          },
+          "level": {
+            "enum": [
+              "basico",
+              "intermedio",
+              "avanzado"
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "compiled": {
+            "type": "boolean"
+          },
+          "functional_passed": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null when the simulation was not reached."
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string"
+          },
+          "iterations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "proposals": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Blocks the model proposed in the run, every candidate counted. Files without it have one per iteration."
+          },
+          "rejections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "iteration",
+                "source",
+                "errors"
+              ],
+              "properties": {
+                "iteration": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "contract",
+                    "verifier",
+                    "import",
+                    "compiler",
+                    "simulation"
+                  ]
+                },
+                "errors": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cost_usd": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "project_path": null,
+  "created": [],
+  "not_created": [],
+  "errors": [
+    {
+      "platform": "tia",
+      "location": {},
+      "kind": "other",
+      "message": "El proyecto ya existe; no se sobrescribe",
+      "original_message": ""
+    }
+  ]
+}

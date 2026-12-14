@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/update_tags.input.schema.json",
+  "title": "update_tags input",
+  "description": "Input of the update_tags tool of mcp-tia and mcp-logix: gives controller tags a new name, a comment or both. The logic that uses a renamed tag keeps using it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_path",
+    "tags"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    },
+    "project_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project file (.ap20 or .ACD)."
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "minProperties": 2,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+            "description": "The tag as the project names it now."
+          },
+          "new_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+            "description": "The name the tag gets. Studio 5000 cannot rename a tag through its SDK: there it comes back in not_updated with a manual instruction."
+          },
+          "comment": {
+            "type": "string",
+            "pattern": "^[^\\r\\n]*$",
+            "description": "The comment (TIA Portal) or description (Studio 5000) of the tag, on one line; an empty string removes it."
+          }
+        }
+      }
+    }
+  }
+}

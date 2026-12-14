@@ -1,0 +1,128 @@
+{
+  "name": "Alternancia_Bombas",
+  "description": "Alternancia de dos bombas en cada demanda.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Demanda",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Bomba_1",
+        "type": "BOOL"
+      },
+      {
+        "name": "Bomba_2",
+        "type": "BOOL"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Fin_Demanda",
+        "type": "BOOL"
+      },
+      {
+        "name": "Memoria",
+        "type": "BOOL"
+      },
+      {
+        "name": "Turno",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Fin de la demanda",
+      "conditions": [
+        {
+          "instruction": "N",
+          "operand": "Demanda",
+          "memory": "Memoria"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Fin_Demanda"
+        }
+      ]
+    },
+    {
+      "title": "Cambio de turno",
+      "conditions": [
+        {
+          "instruction": "OR",
+          "branches": [
+            [
+              {
+                "instruction": "NO",
+                "operand": "Fin_Demanda"
+              },
+              {
+                "instruction": "NC",
+                "operand": "Turno"
+              }
+            ],
+            [
+              {
+                "instruction": "NC",
+                "operand": "Fin_Demanda"
+              },
+              {
+                "instruction": "NO",
+                "operand": "Turno"
+              }
+            ]
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Turno"
+        }
+      ]
+    },
+    {
+      "title": "Bomba 1",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Demanda"
+        },
+        {
+          "instruction": "NC",
+          "operand": "Turno"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Bomba_1"
+        }
+      ]
+    },
+    {
+      "title": "Bomba 2",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Demanda"
+        },
+        {
+          "instruction": "NO",
+          "operand": "Turno"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Bomba_2"
+        }
+      ]
+    }
+  ]
+}

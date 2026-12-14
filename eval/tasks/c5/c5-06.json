@@ -1,0 +1,92 @@
+{
+  "id": "c5-06",
+  "capability": "c5",
+  "level": "intermedio",
+  "title": "Intermitente",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Intermitente. Entrada: Habilitar (BOOL, un selector que se mantiene). Salida: Luz (BOOL). Mientras Habilitar es verdadero, Luz parpadea: 1 segundo encendida y 1 segundo apagada, empezando encendida en cuanto se habilita. Con Habilitar en falso, Luz está apagada y el siguiente ciclo vuelve a empezar encendida.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Habilitar",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Luz",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Deshabilitado",
+        "advance_ms": 100,
+        "inputs": {},
+        "expected": {
+          "Luz": false
+        }
+      },
+      {
+        "note": "Se habilita: empieza encendida",
+        "advance_ms": 500,
+        "inputs": {
+          "Habilitar": true
+        },
+        "expected": {
+          "Luz": true
+        }
+      },
+      {
+        "note": "A los 1,5 s: apagada",
+        "advance_ms": 1000,
+        "inputs": {},
+        "expected": {
+          "Luz": false
+        }
+      },
+      {
+        "note": "A los 2,5 s: encendida",
+        "advance_ms": 1000,
+        "inputs": {},
+        "expected": {
+          "Luz": true
+        }
+      },
+      {
+        "note": "A los 3,5 s: apagada",
+        "advance_ms": 1000,
+        "inputs": {},
+        "expected": {
+          "Luz": false
+        }
+      },
+      {
+        "note": "Se deshabilita",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitar": false
+        },
+        "expected": {
+          "Luz": false
+        }
+      },
+      {
+        "note": "Se habilita otra vez: empieza encendida",
+        "advance_ms": 500,
+        "inputs": {
+          "Habilitar": true
+        },
+        "expected": {
+          "Luz": true
+        }
+      }
+    ]
+  }
+}

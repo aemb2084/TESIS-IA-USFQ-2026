@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/ladder_edit.schema.json",
+  "title": "ladder_edit",
+  "description": "Edit proposal of an existing block (C4): the whole edited ladder_block and the networks the model declares it changed, added or removed. Code compares the block that was read with the proposed one; any difference outside the declared networks is a collateral change and rejects the proposal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "possible",
+    "explanation",
+    "changed_networks",
+    "added_networks",
+    "removed_networks",
+    "block"
+  ],
+  "properties": {
+    "possible": {
+      "type": "boolean",
+      "description": "false when the change cannot be expressed in the neutral Ladder; block is then null."
+    },
+    "explanation": {
+      "type": "string",
+      "description": "One short sentence in Spanish for the engineer: what changes and why."
+    },
+    "changed_networks": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "description": "Numbers (from 1) of the networks of the block that was read whose logic or title changes."
+    },
+    "added_networks": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "description": "Numbers (from 1) of the new networks, as they are numbered in the edited block."
+    },
+    "removed_networks": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "description": "Numbers (from 1) of the networks of the block that was read that the edited block no longer has."
+    },
+    "block": {
+      "description": "The whole edited block (a ladder_block); null when possible is false."
+    }
+  },
+  "if": {
+    "properties": {
+      "possible": {
+        "const": true
+      }
+    },
+    "required": [
+      "possible"
+    ]
+  },
+  "then": {
+    "properties": {
+      "block": {
+        "$ref": "ladder_block.schema.json"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "block": {
+        "type": "null"
+      }
+    }
+  }
+}

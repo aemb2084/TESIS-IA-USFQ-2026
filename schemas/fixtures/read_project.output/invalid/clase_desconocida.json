@@ -1,0 +1,17 @@
+{
+  "expected_path": "/blocks/0/kind",
+  "instance": {
+    "controller": null,
+    "modules": [],
+    "tags": [],
+    "blocks": [
+      {
+        "name": "Main",
+        "kind": "ladder",
+        "language": "LAD",
+        "interface": null
+      }
+    ],
+    "errors": []
+  }
+}

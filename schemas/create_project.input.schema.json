@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/create_project.input.schema.json",
+  "title": "create_project input",
+  "description": "Input of the create_project tool of mcp-tia and mcp-logix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_model",
+    "work_dir"
+  ],
+  "properties": {
+    "project_model": {
+      "$ref": "project_model.schema.json"
+    },
+    "work_dir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Working folder; an existing project is never overwritten."
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "platform": "logix",
+  "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01.ACD",
+  "block": {
+    "name": "Motor_Retardo",
+    "description": "Arranque y paro de un motor con retardo de 5 s a la conexión.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Motor",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Enclavado",
+          "type": "BOOL"
+        },
+        {
+          "name": "Retardo",
+          "type": "TIMER"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Enclavamiento",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Enclavado"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Enclavado"
+          }
+        ]
+      },
+      {
+        "title": "Retardo de 5 s",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Enclavado"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Retardo",
+            "preset_ms": 5000
+          }
+        ]
+      },
+      {
+        "title": "Motor",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Retardo.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      }
+    ]
+  },
+  "overwrite": false
+}

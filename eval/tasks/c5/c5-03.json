@@ -1,0 +1,124 @@
+{
+  "id": "c5-03",
+  "capability": "c5",
+  "level": "basico",
+  "title": "Alarma con reconocimiento",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Alarma_Reconocimiento. Entradas, en este orden: Falla (BOOL, verdadero mientras la falla está presente) y Reconocer (BOOL, verdadero mientras se presiona el pulsador de reconocimiento). Salidas, en este orden: Alarma (BOOL, luz) y Sirena (BOOL). Cuando aparece la falla se encienden Alarma y Sirena. Al pulsar Reconocer la Sirena se apaga y sigue apagada aunque la falla continúe y se suelte el pulsador. Alarma permanece encendida mientras la falla esté presente; cuando la falla ya desapareció, Alarma sigue encendida hasta que se pulse Reconocer. Una falla nueva vuelve a encender Alarma y Sirena.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Falla",
+        "type": "BOOL"
+      },
+      {
+        "name": "Reconocer",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Alarma",
+        "type": "BOOL"
+      },
+      {
+        "name": "Sirena",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Sin falla",
+        "advance_ms": 50,
+        "inputs": {},
+        "expected": {
+          "Alarma": false,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Aparece la falla",
+        "advance_ms": 200,
+        "inputs": {
+          "Falla": true
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": true
+        }
+      },
+      {
+        "note": "Se pulsa Reconocer con la falla presente",
+        "advance_ms": 200,
+        "inputs": {
+          "Reconocer": true
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Se suelta Reconocer",
+        "advance_ms": 200,
+        "inputs": {
+          "Reconocer": false
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Desaparece la falla",
+        "advance_ms": 200,
+        "inputs": {
+          "Falla": false
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Se pulsa Reconocer sin falla",
+        "advance_ms": 200,
+        "inputs": {
+          "Reconocer": true
+        },
+        "expected": {
+          "Alarma": false,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Se suelta",
+        "advance_ms": 100,
+        "inputs": {
+          "Reconocer": false
+        },
+        "expected": {
+          "Alarma": false,
+          "Sirena": false
+        }
+      },
+      {
+        "note": "Falla nueva",
+        "advance_ms": 200,
+        "inputs": {
+          "Falla": true
+        },
+        "expected": {
+          "Alarma": true,
+          "Sirena": true
+        }
+      }
+    ]
+  }
+}

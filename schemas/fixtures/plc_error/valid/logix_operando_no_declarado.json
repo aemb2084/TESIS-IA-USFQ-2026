@@ -1,0 +1,7 @@
+{
+  "platform": "logix",
+  "location": {},
+  "kind": "syntax",
+  "message": "Un operando no está declarado. Studio 5000 no informa cuál ni dónde.",
+  "original_message": "RxCMP_E_OPERAND_TAGNOTFOUND - Referenced tag is undefined."
+}

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- mcp-tia: TIA Portal V20 through Openness V20, which only loads on .NET Framework 4.8 x64. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>PlcMcp.Tia</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\common\PlcMcp.Common\PlcMcp.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      Referenced from the TIA install folder and never copied to the output:
+      Openness refuses to run from a copy. At run time the assembly is resolved from the registry.
+    -->
+    <!-- Win32_Process, to find the TIA Portal processes that are children of this server. -->
+    <Reference Include="System.Management" />
+    <Reference Include="Siemens.Engineering">
+      <HintPath>$(TIA_OPENNESS_DIR)\Siemens.Engineering.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckOpennessFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(TIA_OPENNESS_DIR)\Siemens.Engineering.dll')"
+           Text="Openness V20 not found in '$(TIA_OPENNESS_DIR)'. Set TIA_OPENNESS_DIR to the folder that holds Siemens.Engineering.dll." />
+  </Target>
+</Project>

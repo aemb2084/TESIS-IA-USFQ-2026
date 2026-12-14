@@ -1,0 +1,10 @@
+{
+  "platform": "tia",
+  "location": {
+    "block": "Motor_FB",
+    "network": 2
+  },
+  "kind": "syntax",
+  "message": "El operando «NoDeclarado» no está declarado.",
+  "original_message": "Tag #NoDeclarado not defined."
+}

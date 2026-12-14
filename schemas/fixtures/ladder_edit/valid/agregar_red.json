@@ -1,0 +1,85 @@
+{
+  "possible": true,
+  "explanation": "Se agregó una red con la indicación de motor parado.",
+  "changed_networks": [],
+  "added_networks": [
+    2
+  ],
+  "removed_networks": [],
+  "block": {
+    "name": "Motor_Arranque_Paro",
+    "description": "Arranque y paro de un motor con enclavamiento.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Motor",
+          "type": "BOOL"
+        },
+        {
+          "name": "Parado",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Enclavamiento del motor",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Motor"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      },
+      {
+        "title": "Indicación de parado",
+        "conditions": [
+          {
+            "instruction": "NC",
+            "operand": "Motor"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Parado"
+          }
+        ]
+      }
+    ]
+  }
+}

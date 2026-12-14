@@ -1,0 +1,17 @@
+{
+  "expected_path": "/not_created/0",
+  "instance": {
+    "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01.ACD",
+    "created": [
+      "controller:1756-L85E",
+      "module:1:1756-IB16D",
+      "tags:5"
+    ],
+    "not_created": [
+      {
+        "item": "x"
+      }
+    ],
+    "errors": []
+  }
+}

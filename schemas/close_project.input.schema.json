@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/close_project.input.schema.json",
+  "title": "close_project input",
+  "description": "Input of the close_project tool of mcp-tia and mcp-logix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    }
+  }
+}

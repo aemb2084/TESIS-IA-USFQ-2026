@@ -1,0 +1,7 @@
+{
+  "expected_path": "/platform",
+  "instance": {
+    "platform": "codesys",
+    "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01.ACD"
+  }
+}

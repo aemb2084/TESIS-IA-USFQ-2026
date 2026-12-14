@@ -1,0 +1,289 @@
+{
+  "capability": "c4",
+  "version": "0.24.0",
+  "model": "claude-opus-5-5",
+  "date": "2026-11-19T04:28:08Z",
+  "config": "B",
+  "repetition": 2,
+  "max_iterations": 5,
+  "cost_usd": 0.388884,
+  "summary": {
+    "tasks": 10,
+    "passed": 10,
+    "compiled": 10,
+    "functional_passed": 10,
+    "collateral_free": 10,
+    "first_attempt": 10,
+    "mean_iterations": 1.0,
+    "rejections_by_source": {
+      "contract": 0,
+      "collateral": 0,
+      "verifier": 0,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "c4-tia-01",
+      "problem": "c4-01",
+      "platform": "tia",
+      "kind": "parametro",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 25.14,
+      "cost_usd": 0.042792
+    },
+    {
+      "id": "c4-logix-01",
+      "problem": "c4-01",
+      "platform": "logix",
+      "kind": "parametro",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 139.5,
+      "cost_usd": 0.043392
+    },
+    {
+      "id": "c4-tia-02",
+      "problem": "c4-02",
+      "platform": "tia",
+      "kind": "condicion",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 23.57,
+      "cost_usd": 0.038568
+    },
+    {
+      "id": "c4-logix-02",
+      "problem": "c4-02",
+      "platform": "logix",
+      "kind": "condicion",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 140.09,
+      "cost_usd": 0.038688
+    },
+    {
+      "id": "c4-tia-03",
+      "problem": "c4-03",
+      "platform": "tia",
+      "kind": "agregar_red",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [],
+        "added": [
+          3
+        ],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 22.33,
+      "cost_usd": 0.037136
+    },
+    {
+      "id": "c4-logix-03",
+      "problem": "c4-03",
+      "platform": "logix",
+      "kind": "agregar_red",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [],
+        "added": [
+          3
+        ],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 139.05,
+      "cost_usd": 0.037176
+    },
+    {
+      "id": "c4-tia-04",
+      "problem": "c4-04",
+      "platform": "tia",
+      "kind": "quitar_red",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          3
+        ],
+        "added": [],
+        "removed": [
+          2
+        ],
+        "statics": [
+          "Reconocida"
+        ]
+      },
+      "restored": false,
+      "seconds": 22.67,
+      "cost_usd": 0.035272
+    },
+    {
+      "id": "c4-logix-04",
+      "problem": "c4-04",
+      "platform": "logix",
+      "kind": "quitar_red",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          3
+        ],
+        "added": [],
+        "removed": [
+          2
+        ],
+        "statics": [
+          "Reconocida"
+        ]
+      },
+      "restored": false,
+      "seconds": 136.55,
+      "cost_usd": 0.035412
+    },
+    {
+      "id": "c4-tia-05",
+      "problem": "c4-05",
+      "platform": "tia",
+      "kind": "dos_redes",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          1,
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 25.11,
+      "cost_usd": 0.040864
+    },
+    {
+      "id": "c4-logix-05",
+      "problem": "c4-05",
+      "platform": "logix",
+      "kind": "dos_redes",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          1,
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 140.0,
+      "cost_usd": 0.039584
+    }
+  ]
+}

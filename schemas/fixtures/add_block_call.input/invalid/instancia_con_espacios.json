@@ -1,0 +1,11 @@
+{
+  "expected_path": "/instance_name",
+  "instance": {
+    "platform": "logix",
+    "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01.ACD",
+    "target_block": "MainRoutine",
+    "block_name": "Motor_Retardo",
+    "instance_name": "Motor 01",
+    "arguments": []
+  }
+}

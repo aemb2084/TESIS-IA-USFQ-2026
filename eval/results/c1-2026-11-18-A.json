@@ -1,0 +1,148 @@
+{
+  "version": "0.6.1",
+  "model": "claude-opus-5-5",
+  "date": "2026-11-18T12:38:38Z",
+  "config": "A",
+  "max_iterations": 1,
+  "cost_usd": 0.06952,
+  "summary": {
+    "tasks": 12,
+    "passed": 12,
+    "compiled": 8,
+    "mean_iterations": 1.0
+  },
+  "tasks": [
+    {
+      "id": "c1-logix-01",
+      "platform": "logix",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 136.09,
+      "cost_usd": 0.005908
+    },
+    {
+      "id": "c1-logix-02",
+      "platform": "logix",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 124.78,
+      "cost_usd": 0.005768
+    },
+    {
+      "id": "c1-logix-03",
+      "platform": "logix",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 124.84,
+      "cost_usd": 0.005772
+    },
+    {
+      "id": "c1-logix-04",
+      "platform": "logix",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 125.16,
+      "cost_usd": 0.005872
+    },
+    {
+      "id": "c1-logix-05",
+      "platform": "logix",
+      "expected_fits": false,
+      "passed": true,
+      "status": "does_not_fit",
+      "reason": "avisó que el equipo no alcanza y no creó nada",
+      "iterations": 0,
+      "seconds": 2.44,
+      "cost_usd": 0.005716
+    },
+    {
+      "id": "c1-logix-06",
+      "platform": "logix",
+      "expected_fits": false,
+      "passed": true,
+      "status": "does_not_fit",
+      "reason": "avisó que el equipo no alcanza y no creó nada",
+      "iterations": 0,
+      "seconds": 1.73,
+      "cost_usd": 0.00574
+    },
+    {
+      "id": "c1-tia-01",
+      "platform": "tia",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 103.72,
+      "cost_usd": 0.005904
+    },
+    {
+      "id": "c1-tia-02",
+      "platform": "tia",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 17.21,
+      "cost_usd": 0.005752
+    },
+    {
+      "id": "c1-tia-03",
+      "platform": "tia",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 18.19,
+      "cost_usd": 0.005768
+    },
+    {
+      "id": "c1-tia-04",
+      "platform": "tia",
+      "expected_fits": true,
+      "passed": true,
+      "status": "compiled",
+      "reason": "cumple",
+      "iterations": 1,
+      "seconds": 17.3,
+      "cost_usd": 0.005868
+    },
+    {
+      "id": "c1-tia-05",
+      "platform": "tia",
+      "expected_fits": false,
+      "passed": true,
+      "status": "does_not_fit",
+      "reason": "avisó que el equipo no alcanza y no creó nada",
+      "iterations": 0,
+      "seconds": 1.64,
+      "cost_usd": 0.005712
+    },
+    {
+      "id": "c1-tia-06",
+      "platform": "tia",
+      "expected_fits": false,
+      "passed": true,
+      "status": "does_not_fit",
+      "reason": "avisó que el equipo no alcanza y no creó nada",
+      "iterations": 0,
+      "seconds": 2.27,
+      "cost_usd": 0.00574
+    }
+  ]
+}

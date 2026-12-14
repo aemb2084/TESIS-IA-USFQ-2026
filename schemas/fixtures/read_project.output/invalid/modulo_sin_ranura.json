@@ -1,0 +1,15 @@
+{
+  "expected_path": "/modules/0",
+  "instance": {
+    "controller": null,
+    "modules": [
+      {
+        "catalog_ref": "1756-IB16D",
+        "name": "DI_Slot01"
+      }
+    ],
+    "tags": [],
+    "blocks": [],
+    "errors": []
+  }
+}

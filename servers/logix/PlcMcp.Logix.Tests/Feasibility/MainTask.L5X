@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Own reference file of TESIS-TASK-C5-FACTIBILIDAD: written by hand for this project. -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="38.01" TargetName="MainTask" TargetType="Task" ContainsContext="true" ExportOptions="NoRawData L5KData DecoratedData Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Contexto">
+<Tasks Use="Context">
+<Task Use="Target" Name="MainTask" Type="CONTINUOUS" Priority="10" Watchdog="500" DisableUpdateOutputs="false" InhibitTask="false">
+<ScheduledPrograms>
+<ScheduledProgram Name="MainProgram"/>
+</ScheduledPrograms>
+</Task>
+</Tasks>
+</Controller>
+</RSLogix5000Content>

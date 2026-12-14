@@ -1,0 +1,14 @@
+{
+  "id": "c1-logix-06",
+  "platform": "logix",
+  "prompt": "Proyecto Linea_Envasado en Studio 5000: 200 DI y 100 DO con 25 % de reserva.",
+  "expected": {
+    "fits": false,
+    "required": {
+      "DI": 250,
+      "DO": 125,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

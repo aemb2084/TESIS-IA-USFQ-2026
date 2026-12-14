@@ -1,0 +1,104 @@
+{
+  "id": "c5-04",
+  "capability": "c5",
+  "level": "intermedio",
+  "title": "Retardo a la conexión",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Retardo_Conexion. Entrada: Marcha (BOOL, un selector que se mantiene en verdadero). Salida: Motor (BOOL). Motor se enciende cuando Marcha lleva 3 segundos seguidos en verdadero y se apaga de inmediato cuando Marcha pasa a falso. Si Marcha vuelve a falso antes de los 3 segundos, el tiempo empieza de nuevo la próxima vez.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Marcha",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Motor",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Se activa Marcha; aún no pasan 3 s",
+        "advance_ms": 2900,
+        "inputs": {
+          "Marcha": true
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Pasan los 3 s",
+        "advance_ms": 200,
+        "inputs": {},
+        "expected": {
+          "Motor": true
+        }
+      },
+      {
+        "note": "Sigue encendido",
+        "advance_ms": 2000,
+        "inputs": {},
+        "expected": {
+          "Motor": true
+        }
+      },
+      {
+        "note": "Se desactiva Marcha",
+        "advance_ms": 50,
+        "inputs": {
+          "Marcha": false
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Marcha 2 s y se suelta antes de tiempo",
+        "advance_ms": 2000,
+        "inputs": {
+          "Marcha": true
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Se suelta",
+        "advance_ms": 100,
+        "inputs": {
+          "Marcha": false
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "El tiempo empieza de nuevo",
+        "advance_ms": 2900,
+        "inputs": {
+          "Marcha": true
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Ahora sí",
+        "advance_ms": 200,
+        "inputs": {},
+        "expected": {
+          "Motor": true
+        }
+      }
+    ]
+  }
+}

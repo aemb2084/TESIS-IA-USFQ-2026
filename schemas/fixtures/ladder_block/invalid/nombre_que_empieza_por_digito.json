@@ -1,0 +1,60 @@
+{
+  "expected_path": "/name",
+  "instance": {
+    "name": "1_Motor",
+    "description": "Arranque y paro de un motor con enclavamiento.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Arranque",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Motor",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Enclavamiento del motor",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Motor"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      }
+    ]
+  }
+}

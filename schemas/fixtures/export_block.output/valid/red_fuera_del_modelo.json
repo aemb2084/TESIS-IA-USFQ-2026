@@ -1,0 +1,52 @@
+{
+  "name": "MainRoutine",
+  "kind": "routine",
+  "language": "RLL",
+  "interface": null,
+  "block": null,
+  "networks": [
+    {
+      "index": 0,
+      "status": "converted",
+      "network": {
+        "title": "Enclavamiento del motor",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Arranque"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Motor"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Motor"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "status": "unsupported",
+      "reason": "La instrucción ON_OFF_AOI no está en el Ladder neutral.",
+      "source": "ON_OFF_AOI(AOI1,CONTROL.ON,CONTROL.OFF,CONTROL.OUT);"
+    }
+  ],
+  "errors": []
+}

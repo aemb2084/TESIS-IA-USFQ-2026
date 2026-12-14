@@ -1,0 +1,86 @@
+{
+  "controller": {
+    "name": "PLC_1",
+    "catalog_ref": "6ES7 511-1AK02-0AB0",
+    "firmware": "V2.9",
+    "ip": "192.168.1.10"
+  },
+  "modules": [
+    {
+      "slot": 2,
+      "catalog_ref": "6ES7 521-1BH00-0AB0",
+      "name": "DI_Slot02"
+    },
+    {
+      "slot": 3,
+      "catalog_ref": "6ES7 522-1BH01-0AB0",
+      "name": "DO_Slot03"
+    }
+  ],
+  "tags": [
+    {
+      "name": "DI_000",
+      "type": "Bool",
+      "address": "%I0.0",
+      "scope": "controller"
+    },
+    {
+      "name": "DI_001",
+      "type": "Bool",
+      "address": "%I0.1",
+      "scope": "controller"
+    },
+    {
+      "name": "DO_000",
+      "type": "Bool",
+      "address": "%Q0.0",
+      "scope": "controller"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Main",
+      "kind": "program",
+      "language": "LAD",
+      "interface": {
+        "inputs": [
+          {
+            "name": "Initial_Call",
+            "type": "Bool"
+          },
+          {
+            "name": "Remanence",
+            "type": "Bool"
+          }
+        ],
+        "outputs": [],
+        "statics": []
+      }
+    },
+    {
+      "name": "Motor_Arranque_Paro",
+      "kind": "function_block",
+      "language": "LAD",
+      "interface": {
+        "inputs": [
+          {
+            "name": "Arranque",
+            "type": "Bool"
+          },
+          {
+            "name": "Paro",
+            "type": "Bool"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Motor",
+            "type": "Bool"
+          }
+        ],
+        "statics": []
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,12 @@
+{
+  "controller": {
+    "name": "PRUEBA",
+    "catalog_ref": "1756-L81E",
+    "firmware": "38",
+    "ip": null
+  },
+  "modules": [],
+  "tags": [],
+  "blocks": [],
+  "errors": []
+}

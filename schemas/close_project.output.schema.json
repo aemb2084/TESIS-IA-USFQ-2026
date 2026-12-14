@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/close_project.output.schema.json",
+  "title": "close_project output",
+  "description": "Output of the close_project tool: the project the server had open was saved and closed, so the engineer can open it in the engineering software.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "closed",
+    "project_path",
+    "errors"
+  ],
+  "properties": {
+    "closed": {
+      "type": "boolean",
+      "description": "True when a project was open and is now saved and closed. False when none was open (not an error) or when it could not be closed (see errors)."
+    },
+    "project_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Project file (.ap20 or .ACD) that was closed, or that is still open when closing failed; null when no project was open."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

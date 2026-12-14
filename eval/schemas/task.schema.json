@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark task of C1",
+  "description": "One problem of the C1 bank: the engineer's request and what a correct run has to produce. Every criterion is checked by code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "platform",
+    "prompt",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^c1-(tia|logix)-[0-9]{2}$"
+    },
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ]
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 10,
+      "description": "What the engineer types, in Spanish."
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fits",
+        "required"
+      ],
+      "properties": {
+        "fits": {
+          "type": "boolean",
+          "description": "false marks a task where the right answer is to warn that the equipment is not enough and create nothing."
+        },
+        "required": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "DI",
+            "DO",
+            "AI",
+            "AO"
+          ],
+          "properties": {
+            "DI": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "DO": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "AI": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "AO": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "Signals plus reserve, per type."
+        }
+      }
+    }
+  }
+}

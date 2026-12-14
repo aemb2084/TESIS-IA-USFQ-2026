@@ -1,0 +1,109 @@
+{
+  "id": "c5-10",
+  "capability": "c5",
+  "level": "avanzado",
+  "title": "Alternancia de dos bombas",
+  "uses": [
+    "flancos"
+  ],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Alternancia_Bombas para repartir el trabajo entre dos bombas. Entrada: Demanda (BOOL, verdadero mientras hace falta bombear). Salidas, en este orden: Bomba_1 (BOOL) y Bomba_2 (BOOL). Mientras Demanda es verdadero trabaja una sola bomba, la misma durante toda esa demanda. La primera demanda la atiende Bomba_1; cada demanda nueva la atiende la bomba que no trabajó en la anterior. Sin demanda las dos bombas están apagadas.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Demanda",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Bomba_1",
+        "type": "BOOL"
+      },
+      {
+        "name": "Bomba_2",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Sin demanda",
+        "advance_ms": 100,
+        "inputs": {},
+        "expected": {
+          "Bomba_1": false,
+          "Bomba_2": false
+        }
+      },
+      {
+        "note": "Primera demanda",
+        "advance_ms": 500,
+        "inputs": {
+          "Demanda": true
+        },
+        "expected": {
+          "Bomba_1": true,
+          "Bomba_2": false
+        }
+      },
+      {
+        "note": "Termina",
+        "advance_ms": 500,
+        "inputs": {
+          "Demanda": false
+        },
+        "expected": {
+          "Bomba_1": false,
+          "Bomba_2": false
+        }
+      },
+      {
+        "note": "Segunda demanda",
+        "advance_ms": 500,
+        "inputs": {
+          "Demanda": true
+        },
+        "expected": {
+          "Bomba_1": false,
+          "Bomba_2": true
+        }
+      },
+      {
+        "note": "Sigue la misma bomba",
+        "advance_ms": 2000,
+        "inputs": {},
+        "expected": {
+          "Bomba_1": false,
+          "Bomba_2": true
+        }
+      },
+      {
+        "note": "Termina",
+        "advance_ms": 500,
+        "inputs": {
+          "Demanda": false
+        },
+        "expected": {
+          "Bomba_1": false,
+          "Bomba_2": false
+        }
+      },
+      {
+        "note": "Tercera demanda",
+        "advance_ms": 500,
+        "inputs": {
+          "Demanda": true
+        },
+        "expected": {
+          "Bomba_1": true,
+          "Bomba_2": false
+        }
+      }
+    ]
+  }
+}

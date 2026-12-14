@@ -1,0 +1,14 @@
+{
+  "id": "c1-logix-05",
+  "platform": "logix",
+  "prompt": "Rockwell, proyecto Planta_Completa con 300 entradas digitales en un solo chasis, sin reserva.",
+  "expected": {
+    "fits": false,
+    "required": {
+      "DI": 300,
+      "DO": 0,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

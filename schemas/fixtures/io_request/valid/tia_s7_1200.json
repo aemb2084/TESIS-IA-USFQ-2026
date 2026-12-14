@@ -1,0 +1,12 @@
+{
+  "platform": "tia",
+  "project_name": "Proyecto_PLC",
+  "controller_family": "s7-1200",
+  "signals": {
+    "DI": 10,
+    "DO": 10,
+    "AI": 1,
+    "AO": 2
+  },
+  "reserve_percent": 20
+}

@@ -1,0 +1,14 @@
+{
+  "expected_path": "/signals/DI",
+  "instance": {
+    "platform": "tia",
+    "project_name": "Mezcladora_01",
+    "signals": {
+      "DI": -1,
+      "DO": 0,
+      "AI": 0,
+      "AO": 0
+    },
+    "reserve_percent": 20
+  }
+}

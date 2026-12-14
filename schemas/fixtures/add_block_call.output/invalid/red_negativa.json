@@ -1,0 +1,9 @@
+{
+  "expected_path": "/network",
+  "instance": {
+    "added": true,
+    "network": -1,
+    "created": [],
+    "errors": []
+  }
+}

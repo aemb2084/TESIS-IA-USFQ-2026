@@ -1,0 +1,69 @@
+{
+  "capability": "c5",
+  "version": "0.25.1",
+  "model": "qwen2.5-coder:32b",
+  "date": "2026-11-23T03:17:42Z",
+  "config": "B",
+  "repetition": 1,
+  "max_iterations": 5,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 1,
+    "passed": 0,
+    "compiled": 0,
+    "functional_passed": 0,
+    "first_attempt": 0,
+    "mean_iterations": null,
+    "rejections_by_source": {
+      "contract": 1,
+      "verifier": 4,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-logix-01",
+      "problem": "c5-01",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): La memoria de flanco «Arranque_Flanco» ya la usa otro flanco en la red 1; cada flanco necesita la suya.",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 5,
+          "source": "verifier",
+          "errors": 4
+        }
+      ],
+      "seconds": 526.38,
+      "cost_usd": 0.0
+    }
+  ]
+}

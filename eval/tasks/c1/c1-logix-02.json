@@ -1,0 +1,14 @@
+{
+  "id": "c1-logix-02",
+  "platform": "logix",
+  "prompt": "Allen-Bradley, proyecto Bombeo_Simple: 9 DI y 4 DO, reserva del 20 %.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 11,
+      "DO": 5,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

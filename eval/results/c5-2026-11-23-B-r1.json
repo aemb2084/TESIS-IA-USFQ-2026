@@ -1,0 +1,386 @@
+{
+  "capability": "c5",
+  "version": "0.25.1",
+  "model": "qwen2.5-coder:32b",
+  "date": "2026-11-23T02:30:47Z",
+  "config": "B",
+  "repetition": 1,
+  "max_iterations": 5,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 10,
+    "passed": 1,
+    "compiled": 3,
+    "functional_passed": 1,
+    "first_attempt": 0,
+    "mean_iterations": 2.0,
+    "rejections_by_source": {
+      "contract": 16,
+      "verifier": 11,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 10
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-tia-01",
+      "problem": "c5-01",
+      "platform": "tia",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Motor» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 4
+        }
+      ],
+      "seconds": 534.32,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-02",
+      "problem": "c5-02",
+      "platform": "tia",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Giro_Adelante» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 6
+        }
+      ],
+      "seconds": 707.59,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-03",
+      "problem": "c5-03",
+      "platform": "tia",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/0/conditions/1: {'instruction': 'P', 'operand': 'Falla', 'memory': ''} is not valid under any of the given schemas",
+      "iterations": 2,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 132.36,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-04",
+      "problem": "c5-04",
+      "platform": "tia",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": false,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): RESET necesita un operando BOOL y «Temporizador» es TIMER.",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 1
+        }
+      ],
+      "seconds": 342.14,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-05",
+      "problem": "c5-05",
+      "platform": "tia",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El operando «true» no está declarado en la interfaz del bloque.",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 5,
+          "source": "verifier",
+          "errors": 2
+        }
+      ],
+      "seconds": 935.36,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-06",
+      "problem": "c5-06",
+      "platform": "tia",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/1/conditions/1: {'instruction': 'GE', 'left': '<Temporizador>.ET', 'right': '1000'} is not valid under any of the given schemas",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 434.89,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-07",
+      "problem": "c5-07",
+      "platform": "tia",
+      "level": "intermedio",
+      "uses": [
+        "movimientos"
+      ],
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "status": "compiled",
+      "reason": "compila y pasa la simulación",
+      "iterations": 2,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        }
+      ],
+      "seconds": 188.97,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-08",
+      "problem": "c5-08",
+      "platform": "tia",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/2/outputs/0: {'instruction': 'MOVE', 'in': '', 'out': 'Estado'} is not valid under any of the given schemas",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 850.76,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-09",
+      "problem": "c5-09",
+      "platform": "tia",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": false,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/4/conditions/1: {'instruction': 'OR', 'branches': [[{'instruction': 'NC', 'operand': 'Bomba_Habilitada'}]]} is not valid under any of the given schemas",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 2
+        },
+        {
+          "iteration": 3,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 440.16,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-tia-10",
+      "problem": "c5-10",
+      "platform": "tia",
+      "level": "avanzado",
+      "uses": [
+        "flancos"
+      ],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): La memoria de flanco «Flanco_Demanda_1» ya la usa otro flanco en la red 1; cada flanco necesita la suya.",
+      "iterations": 5,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 5,
+          "source": "verifier",
+          "errors": 2
+        }
+      ],
+      "seconds": 547.62,
+      "cost_usd": 0.0
+    }
+  ]
+}

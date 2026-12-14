@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="38.01" TargetName="Escalar_ST" TargetType="Routine" TargetSubType="ST" ContainsContext="true" ExportDate="Wed Nov 18 17:43:55 2026" ExportOptions="References NoRawData L5KData DecoratedData Context ProductDefinedTypes IOTags Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="C2_ST">
+<DataTypes Use="Context">
+<DataType Name="DINT" Family="NoFamily" Class="ProductDefined"/>
+<DataType Name="REAL" Family="NoFamily" Class="ProductDefined"/>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Context" Name="MainProgram">
+<Tags Use="Context">
+<Tag Name="Crudo" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Escalado" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines Use="Context">
+<Routine Use="Target" Name="Escalar_ST" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[IF Crudo < 0 THEN]]>
+</Line>
+<Line Number="1">
+<![CDATA[    Escalado := 0.0;]]>
+</Line>
+<Line Number="2">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="3">
+<![CDATA[    Escalado := Crudo * 100.0 / 27648.0;]]>
+</Line>
+<Line Number="4">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

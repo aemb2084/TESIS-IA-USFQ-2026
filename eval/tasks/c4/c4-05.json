@@ -1,0 +1,157 @@
+{
+  "id": "c4-05",
+  "capability": "c4",
+  "kind": "dos_redes",
+  "title": "Otros tiempos del intermitente",
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "start_from": "c5-06",
+  "prompt": "En Intermitente, la luz debe estar 2 segundos encendida y medio segundo apagada, en lugar de 1 segundo y 1 segundo.",
+  "block": {
+    "name": "Intermitente",
+    "description": "Luz intermitente: 1 s encendida y 1 s apagada.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Habilitar",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Luz",
+          "type": "BOOL"
+        }
+      ],
+      "statics": [
+        {
+          "name": "Tiempo_Encendida",
+          "type": "TIMER"
+        },
+        {
+          "name": "Tiempo_Apagada",
+          "type": "TIMER"
+        }
+      ]
+    },
+    "networks": [
+      {
+        "title": "Tiempo encendida",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Habilitar"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Tiempo_Apagada.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Tiempo_Encendida",
+            "preset_ms": 1000
+          }
+        ]
+      },
+      {
+        "title": "Tiempo apagada",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Tiempo_Encendida.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "TON",
+            "instance": "Tiempo_Apagada",
+            "preset_ms": 1000
+          }
+        ]
+      },
+      {
+        "title": "Luz",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Habilitar"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Tiempo_Encendida.Q"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Luz"
+          }
+        ]
+      }
+    ]
+  },
+  "unchanged_networks": [
+    3
+  ],
+  "wrong_fails": "collateral",
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Deshabilitado",
+        "advance_ms": 100,
+        "inputs": {},
+        "expected": {
+          "Luz": false
+        }
+      },
+      {
+        "note": "Se habilita: a los 1,5 s sigue encendida",
+        "advance_ms": 1500,
+        "inputs": {
+          "Habilitar": true
+        },
+        "expected": {
+          "Luz": true
+        }
+      },
+      {
+        "note": "A los 2,2 s: apagada",
+        "advance_ms": 700,
+        "inputs": {},
+        "expected": {
+          "Luz": false
+        }
+      },
+      {
+        "note": "A los 2,8 s: encendida otra vez",
+        "advance_ms": 600,
+        "inputs": {},
+        "expected": {
+          "Luz": true
+        }
+      },
+      {
+        "note": "A los 4,3 s: sigue encendida",
+        "advance_ms": 1500,
+        "inputs": {},
+        "expected": {
+          "Luz": true
+        }
+      },
+      {
+        "note": "Se deshabilita",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitar": false
+        },
+        "expected": {
+          "Luz": false
+        }
+      }
+    ]
+  }
+}

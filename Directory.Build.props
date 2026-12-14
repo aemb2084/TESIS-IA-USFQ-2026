@@ -1,0 +1,22 @@
+<Project>
+  <!-- Shared settings for every C# project. -->
+  <PropertyGroup>
+    <!-- Product version: identical to [project].version of pyproject.toml. -->
+    <Version>0.33.1</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <!--
+    Vendor install folders. The DLLs are copyrighted and never copied into the
+    repository: they are referenced where the installers put them. Environment variables of the
+    same name override these defaults.
+  -->
+  <PropertyGroup>
+    <TIA_OPENNESS_DIR Condition="'$(TIA_OPENNESS_DIR)' == ''">C:\Program Files\Siemens\Automation\Portal V20\PublicAPI\V20</TIA_OPENNESS_DIR>
+    <LOGIX_SDK_DIR Condition="'$(LOGIX_SDK_DIR)' == ''">C:\Users\Public\Documents\Studio 5000\Logix Designer SDK</LOGIX_SDK_DIR>
+  </PropertyGroup>
+</Project>

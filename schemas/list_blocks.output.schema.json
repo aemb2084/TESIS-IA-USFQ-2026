@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/list_blocks.output.schema.json",
+  "title": "list_blocks output",
+  "description": "Output of the list_blocks tool: blocks (TIA) or programs, routines and AOIs (Logix) of the project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "blocks",
+    "errors"
+  ],
+  "properties": {
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "language"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "program",
+              "function_block",
+              "function",
+              "aoi",
+              "routine",
+              "data_block"
+            ],
+            "description": "program = OB (TIA) or program (Logix)."
+          },
+          "language": {
+            "type": "string",
+            "description": "As the platform names it: LAD, SCL, DB, RLL, ST…; empty when it has none."
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

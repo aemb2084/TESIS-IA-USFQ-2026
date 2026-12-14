@@ -1,0 +1,87 @@
+{
+  "possible": true,
+  "explanation": "La sirena sigue a la luz de alarma y se quitó la memoria de reconocimiento.",
+  "changed_networks": [
+    3
+  ],
+  "added_networks": [],
+  "removed_networks": [
+    2
+  ],
+  "block": {
+    "name": "Alarma_Reconocimiento",
+    "description": "Alarma con luz y sirena; el reconocimiento apaga las dos cuando ya no hay falla.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Falla",
+          "type": "BOOL"
+        },
+        {
+          "name": "Reconocer",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Alarma",
+          "type": "BOOL"
+        },
+        {
+          "name": "Sirena",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Luz de alarma",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Falla"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Alarma"
+                },
+                {
+                  "instruction": "NC",
+                  "operand": "Reconocer"
+                }
+              ]
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Alarma"
+          }
+        ]
+      },
+      {
+        "title": "Sirena",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Alarma"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Sirena"
+          }
+        ]
+      }
+    ]
+  }
+}

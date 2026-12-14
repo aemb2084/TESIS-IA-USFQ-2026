@@ -1,0 +1,101 @@
+{
+  "possible": true,
+  "explanation": "El giro hacia atrás funciona solo mientras se pulsa Atras.",
+  "changed_networks": [
+    2
+  ],
+  "added_networks": [],
+  "removed_networks": [],
+  "block": {
+    "name": "Inversion_Giro",
+    "description": "Inversión de giro de un motor con enclavamiento cruzado.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Adelante",
+          "type": "BOOL"
+        },
+        {
+          "name": "Atras",
+          "type": "BOOL"
+        },
+        {
+          "name": "Paro",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Giro_Adelante",
+          "type": "BOOL"
+        },
+        {
+          "name": "Giro_Atras",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Giro hacia adelante",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Adelante"
+                }
+              ],
+              [
+                {
+                  "instruction": "NO",
+                  "operand": "Giro_Adelante"
+                }
+              ]
+            ]
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Giro_Atras"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Giro_Adelante"
+          }
+        ]
+      },
+      {
+        "title": "Giro hacia atrás",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Atras"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Paro"
+          },
+          {
+            "instruction": "NC",
+            "operand": "Giro_Adelante"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "COIL",
+            "operand": "Giro_Atras"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/open_project_copy.input.schema.json",
+  "title": "open_project_copy input",
+  "description": "Input of the open_project_copy tool of mcp-tia and mcp-logix: copies an existing project of the engineer to the working folder and opens the copy. The original is never opened or changed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "source_path",
+    "work_dir"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project file of the engineer: .ap20 (TIA Portal V20) or .ACD (Studio 5000 V38)."
+    },
+    "work_dir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Working folder where the copy is made."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "Totalizador",
+  "description": "Suma una cantidad al total en cada pulso y calcula el promedio por pulso.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Pulso",
+        "type": "BOOL"
+      },
+      {
+        "name": "Cantidad",
+        "type": "DINT"
+      },
+      {
+        "name": "Borrar",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Total",
+        "type": "DINT"
+      },
+      {
+        "name": "Promedio",
+        "type": "DINT"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Pulso_Mem",
+        "type": "BOOL"
+      },
+      {
+        "name": "Pulsos",
+        "type": "DINT"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Acumular en el flanco de subida",
+      "conditions": [
+        {
+          "instruction": "P",
+          "operand": "Pulso",
+          "memory": "Pulso_Mem"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "ADD",
+          "in1": "Total",
+          "in2": "Cantidad",
+          "out": "Total"
+        },
+        {
+          "instruction": "ADD",
+          "in1": "Pulsos",
+          "in2": "1",
+          "out": "Pulsos"
+        }
+      ]
+    },
+    {
+      "title": "Promedio",
+      "conditions": [
+        {
+          "instruction": "GT",
+          "left": "Pulsos",
+          "right": "0"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "DIV",
+          "in1": "Total",
+          "in2": "Pulsos",
+          "out": "Promedio"
+        }
+      ]
+    },
+    {
+      "title": "Borrar",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Borrar"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "MOVE",
+          "in": "0",
+          "out": "Total"
+        },
+        {
+          "instruction": "MOVE",
+          "in": "0",
+          "out": "Pulsos"
+        }
+      ]
+    }
+  ]
+}

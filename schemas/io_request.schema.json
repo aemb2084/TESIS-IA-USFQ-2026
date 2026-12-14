@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/io_request.schema.json",
+  "title": "io_request",
+  "description": "Request for a new project. The language model produces it from the engineer's text and the engineer confirms it; it is the input of mcp-dominio.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_name",
+    "signals",
+    "reserve_percent"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38."
+    },
+    "project_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$"
+    },
+    "controller_family": {
+      "enum": [
+        "s7-1500",
+        "s7-1200",
+        "controllogix"
+      ],
+      "description": "Optional. Controller family the engineer names: s7-1500 or s7-1200 with tia, controllogix with logix. When absent, mcp-dominio uses the default family of the platform (s7-1500, controllogix). A family the platform does not have is reported, never replaced."
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "DI",
+        "DO",
+        "AI",
+        "AO"
+      ],
+      "properties": {
+        "DI": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "DO": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "AI": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "AO": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        }
+      },
+      "description": "Number of signals per type, without the reserve."
+    },
+    "reserve_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Applied per signal type, rounded up."
+    }
+  }
+}

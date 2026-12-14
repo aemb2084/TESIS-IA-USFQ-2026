@@ -1,0 +1,17 @@
+{
+  "name": "No_Existe",
+  "kind": null,
+  "language": "",
+  "interface": null,
+  "block": null,
+  "networks": [],
+  "errors": [
+    {
+      "platform": "tia",
+      "location": {},
+      "kind": "other",
+      "message": "El proyecto no tiene un bloque llamado No_Existe. Bloques disponibles: Main, Motor_Arranque_Paro.",
+      "original_message": ""
+    }
+  ]
+}

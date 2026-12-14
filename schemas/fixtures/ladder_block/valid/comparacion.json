@@ -1,0 +1,85 @@
+{
+  "name": "Nivel_Histeresis",
+  "description": "Control de nivel con histéresis: la bomba arranca bajo el mínimo y para sobre el máximo.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Nivel",
+        "type": "REAL"
+      },
+      {
+        "name": "Habilitado",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Bomba",
+        "type": "BOOL"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Minimo",
+        "type": "REAL",
+        "initial": 20.0
+      },
+      {
+        "name": "Maximo",
+        "type": "REAL",
+        "initial": 80.0
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Arranque bajo el mínimo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Habilitado"
+        },
+        {
+          "instruction": "LT",
+          "left": "Nivel",
+          "right": "Minimo"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "SET",
+          "operand": "Bomba"
+        }
+      ]
+    },
+    {
+      "title": "Paro sobre el máximo o sin habilitación",
+      "conditions": [
+        {
+          "instruction": "OR",
+          "branches": [
+            [
+              {
+                "instruction": "GE",
+                "left": "Nivel",
+                "right": "Maximo"
+              }
+            ],
+            [
+              {
+                "instruction": "NC",
+                "operand": "Habilitado"
+              }
+            ]
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "RESET",
+          "operand": "Bomba"
+        }
+      ]
+    }
+  ]
+}

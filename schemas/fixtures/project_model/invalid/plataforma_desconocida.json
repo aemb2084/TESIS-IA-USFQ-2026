@@ -1,0 +1,53 @@
+{
+  "expected_path": "/platform",
+  "instance": {
+    "platform": "codesys",
+    "project_name": "Mezcladora_01",
+    "controller": {
+      "catalog_ref": "6ES7 511-1AK02-0AB0",
+      "firmware": "V2.9",
+      "ip": "192.168.1.10"
+    },
+    "rack": {
+      "catalog_ref": "6ES7 590-1***0-0AA0",
+      "slots": 32
+    },
+    "modules": [
+      {
+        "slot": 2,
+        "catalog_ref": "6ES7 521-1BH00-0AB0",
+        "kind": "DI",
+        "channels": 16
+      },
+      {
+        "slot": 3,
+        "catalog_ref": "6ES7 522-1BH01-0AB0",
+        "kind": "DO",
+        "channels": 16
+      }
+    ],
+    "tags": [
+      {
+        "name": "DI_000",
+        "kind": "DI",
+        "slot": 2,
+        "channel": 0,
+        "reserve": false
+      },
+      {
+        "name": "DI_001",
+        "kind": "DI",
+        "slot": 2,
+        "channel": 1,
+        "reserve": true
+      },
+      {
+        "name": "DO_000",
+        "kind": "DO",
+        "slot": 3,
+        "channel": 0,
+        "reserve": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Copy this file to plc-agent.local.toml (ignored by git) and adjust it to this machine.
+# Every key overrides the same key of plc-agent.toml. Secrets may live here or in environment
+# variables of the same name in upper case; they are never printed.
+
+[paths]
+work = 'D:\PLC-Agent\proyectos'
+
+[secrets]
+# anthropic_api_key = "..."
+# plc_tia_cpu_password = "..."

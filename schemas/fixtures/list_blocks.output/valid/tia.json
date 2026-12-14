@@ -1,0 +1,20 @@
+{
+  "blocks": [
+    {
+      "name": "Main",
+      "kind": "program",
+      "language": "LAD"
+    },
+    {
+      "name": "Motor_Retardo",
+      "kind": "function_block",
+      "language": "LAD"
+    },
+    {
+      "name": "Motor_Retardo_01",
+      "kind": "data_block",
+      "language": "DB"
+    }
+  ],
+  "errors": []
+}

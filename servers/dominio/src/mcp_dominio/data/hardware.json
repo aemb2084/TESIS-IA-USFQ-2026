@@ -1,0 +1,177 @@
+{
+  "description": "Tabla curada de hardware de C1. Solo referencias medidas en el catálogo instalado de TIA Portal V20 y Studio 5000 V38; cada fila cita su evidencia. 'TESIS-IA:' es el repositorio anterior (D:\\GitHub\\TESIS-IA). Lo que no esté medido no entra. Cada fila pertenece a una familia de controlador ('family'); la primera CPU de una plataforma es la de su familia por defecto. 'onboard_io' marca una CPU con E/S integradas, que el modelo de proyecto no usa.",
+  "hardware": [
+    {
+      "platform": "tia",
+      "family": "s7-1500",
+      "kind": "cpu",
+      "catalog_ref": "6ES7 511-1AK02-0AB0",
+      "firmware": "V2.9",
+      "evidence": "Medición del autor (FC-0047-01: compila con las dos llamadas de protección)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1500",
+      "kind": "rack",
+      "catalog_ref": "6ES7 590-1***0-0AA0",
+      "slots": 32,
+      "first_io_slot": 2,
+      "evidence": "Medición del autor (Rail_0 en la ranura 0, CPU en la 1, módulos desde la 2; FC-0047-05: ranuras libres hasta la 31)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1500",
+      "kind": "DI",
+      "catalog_ref": "6ES7 521-1BH00-0AB0",
+      "channels": 16,
+      "firmware": "V2.2",
+      "evidence": "Medición del autor (FC-0003-02, FC-0003-03)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1500",
+      "kind": "DO",
+      "catalog_ref": "6ES7 522-1BH01-0AB0",
+      "channels": 16,
+      "firmware": "V1.1",
+      "evidence": "Medición del autor (FC-0003-02, FC-0003-03)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1500",
+      "kind": "AI",
+      "catalog_ref": "6ES7 531-7KF00-0AB0",
+      "channels": 8,
+      "evidence": "Medición del autor (TIA Portal V20: módulo insertado y tags creados en sus canales)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1500",
+      "kind": "AO",
+      "catalog_ref": "6ES7 532-5HD00-0AB0",
+      "channels": 4,
+      "evidence": "Medición del autor (TIA Portal V20: módulo insertado y tags creados en sus canales)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "cpu",
+      "catalog_ref": "6ES7 214-1AG40-0XB0",
+      "firmware": "V4.6",
+      "onboard_io": true,
+      "evidence": "Medición del autor (TIA Portal V20: CPU 1214C DC/DC/DC; con el firmware V4.6 compila sin protección y con contraseña)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "rack",
+      "catalog_ref": "System:Rack.S71200",
+      "slots": 10,
+      "first_io_slot": 2,
+      "evidence": "Medición del autor (Rack_0 en la posición 0, CPU en la 1, módulos de señal en las ranuras 2 a 9; la 10 se rechaza)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "DI",
+      "catalog_ref": "6ES7 221-1BH32-0XB0",
+      "channels": 16,
+      "firmware": "V2.0",
+      "evidence": "Medición del autor (SM 1221 DI16: módulo insertado y tags creados)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "DO",
+      "catalog_ref": "6ES7 222-1BH32-0XB0",
+      "channels": 16,
+      "firmware": "V2.0",
+      "evidence": "Medición del autor (SM 1222 DQ16: módulo insertado y tags creados)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "AI",
+      "catalog_ref": "6ES7 231-4HD32-0XB0",
+      "channels": 4,
+      "firmware": "V2.1",
+      "evidence": "Medición del autor (SM 1231 AI4: módulo insertado y tags creados)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "AI",
+      "catalog_ref": "6ES7 231-4HF32-0XB0",
+      "channels": 8,
+      "firmware": "V2.1",
+      "evidence": "Medición del autor (SM 1231 AI8: módulo insertado y tags creados)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "AO",
+      "catalog_ref": "6ES7 232-4HB32-0XB0",
+      "channels": 2,
+      "firmware": "V2.1",
+      "evidence": "Medición del autor (SM 1232 AQ2: módulo insertado y tags creados)"
+    },
+    {
+      "platform": "tia",
+      "family": "s7-1200",
+      "kind": "AO",
+      "catalog_ref": "6ES7 232-4HD32-0XB0",
+      "channels": 4,
+      "firmware": "V2.1",
+      "evidence": "Medición del autor (SM 1232 AQ4: módulo insertado y tags creados)"
+    },
+    {
+      "platform": "logix",
+      "family": "controllogix",
+      "kind": "cpu",
+      "catalog_ref": "1756-L85E",
+      "firmware": "38",
+      "evidence": "Medición del autor (FC-0043-05)"
+    },
+    {
+      "platform": "logix",
+      "family": "controllogix",
+      "kind": "rack",
+      "catalog_ref": "1756-A17",
+      "slots": 17,
+      "first_io_slot": 1,
+      "evidence": "Medición del autor (FC-0043-10: Bus Size 17)"
+    },
+    {
+      "platform": "logix",
+      "family": "controllogix",
+      "kind": "DI",
+      "catalog_ref": "1756-IB16D",
+      "channels": 16,
+      "evidence": "Medición del autor (FC-0043-06: I.Data.{n})"
+    },
+    {
+      "platform": "logix",
+      "family": "controllogix",
+      "kind": "DO",
+      "catalog_ref": "1756-OB16D",
+      "channels": 16,
+      "evidence": "Medición del autor (FC-0043-06: O.Data.{n})"
+    },
+    {
+      "platform": "logix",
+      "family": "controllogix",
+      "kind": "AI",
+      "catalog_ref": "1756-IF6I",
+      "channels": 6,
+      "evidence": "Medición del autor (FC-0043-06: I.Ch{n}Data)"
+    },
+    {
+      "platform": "logix",
+      "family": "controllogix",
+      "kind": "AO",
+      "catalog_ref": "1756-OF6CI",
+      "channels": 6,
+      "evidence": "Medición del autor (FC-0043-06: O.Ch{n}Data)"
+    }
+  ]
+}

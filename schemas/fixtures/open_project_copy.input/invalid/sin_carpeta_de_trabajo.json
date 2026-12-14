@@ -1,0 +1,8 @@
+{
+  "expected_path": "/work_dir",
+  "instance": {
+    "platform": "logix",
+    "source_path": "D:/Planta/Linea_3.ACD",
+    "work_dir": ""
+  }
+}

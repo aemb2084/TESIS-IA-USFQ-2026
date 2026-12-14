@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RestoreAdditionalProjectSources>$(LOGIX_SDK_DIR)\dotnet</RestoreAdditionalProjectSources>
+    <!-- Platform tests run by hand on the author's machine. -->
+    <VSTestTestCaseFilter Condition="'$(VSTestTestCaseFilter)' == ''">Category!=Platform</VSTestTestCaseFilter>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Direct reference: the package copies FtspAdapter.exe only to projects that reference it. -->
+    <PackageReference Include="RockwellAutomation.LogixDesigner.CSClient" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PlcMcp.Logix\PlcMcp.Logix.csproj" />
+    <ProjectReference Include="..\..\common\PlcMcp.Common\PlcMcp.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

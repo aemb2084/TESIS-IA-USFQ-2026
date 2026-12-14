@@ -1,0 +1,21 @@
+{
+  "platform": "tia",
+  "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ap20",
+  "target_block": "Main",
+  "block_name": "Motor_Retardo",
+  "instance_name": "Motor_Retardo_01",
+  "arguments": [
+    {
+      "parameter": "Arranque",
+      "operand": "DI_000"
+    },
+    {
+      "parameter": "Paro",
+      "operand": "DI_001"
+    },
+    {
+      "parameter": "Motor",
+      "operand": "DO_000"
+    }
+  ]
+}

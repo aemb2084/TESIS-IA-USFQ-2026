@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/export_block.output.schema.json",
+  "title": "export_block output",
+  "description": "Output of the export_block tool: the logic of one block, network by network. A network inside the neutral Ladder is converted; any other comes back unsupported with the reason and the manufacturer's text, never approximated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "kind",
+    "language",
+    "interface",
+    "block",
+    "networks",
+    "errors"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "program",
+        "function_block",
+        "function",
+        "aoi",
+        "routine",
+        "data_block",
+        null
+      ],
+      "description": "null when the block was not found."
+    },
+    "language": {
+      "type": "string"
+    },
+    "interface": {
+      "description": "Interface as the platform gives it; null when it has none or was not read.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inputs",
+            "outputs",
+            "statics"
+          ],
+          "properties": {
+            "inputs": {
+              "type": "array",
+              "description": "Input parameters, in call order.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Data type as the platform names it (Bool, BOOL, TON_TIME, a user type…). It is text: types outside the neutral Ladder are not converted."
+                  }
+                }
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "description": "Output parameters, in call order.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Data type as the platform names it (Bool, BOOL, TON_TIME, a user type…). It is text: types outside the neutral Ladder are not converted."
+                  }
+                }
+              }
+            },
+            "statics": {
+              "type": "array",
+              "description": "Internal variables: statics (TIA) or local tags (Logix).",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Data type as the platform names it (Bool, BOOL, TON_TIME, a user type…). It is text: types outside the neutral Ladder are not converted."
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "block": {
+      "description": "The whole block as a ladder_block, only when every network that is not empty was converted and the interface fits the neutral Ladder; null otherwise.",
+      "anyOf": [
+        {
+          "$ref": "ladder_block.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "networks": {
+      "type": "array",
+      "description": "Every network (TIA) or rung (Logix) of the block, in order. A block that is not Ladder is one unsupported entry with its text.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "status"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of the network (TIA, from 1) or rung (Logix, from 0)."
+          },
+          "status": {
+            "enum": [
+              "converted",
+              "unsupported",
+              "empty"
+            ]
+          },
+          "network": {
+            "$ref": "ladder_block.schema.json#/properties/networks/items"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why it was not converted, for the engineer."
+          },
+          "source": {
+            "type": "string",
+            "description": "The manufacturer's text of the network or block."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "converted"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "network"
+              ],
+              "maxProperties": 3
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "unsupported"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason",
+                "source"
+              ],
+              "maxProperties": 4
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "empty"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "maxProperties": 2
+            }
+          }
+        ]
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

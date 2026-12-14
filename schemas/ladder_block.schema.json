@@ -1,0 +1,638 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/ladder_block.schema.json",
+  "title": "ladder_block",
+  "description": "Neutral Ladder block (C5). The language model writes it; code verifies it, simulates it and translates it to an FB in SimaticML (TIA Portal) or an AOI in L5X (Studio 5000). It has no recursion: parallel branches nest at most two levels.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "description",
+    "interface",
+    "networks"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+      "description": "Name of the FB or AOI."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the block does, in Spanish."
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inputs",
+        "outputs",
+        "statics"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "description": "Input parameters, in call order. The block never writes them.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                "description": "Letters, digits and underscore; it does not start with a digit; 40 characters at most."
+              },
+              "type": {
+                "enum": [
+                  "BOOL",
+                  "INT",
+                  "DINT",
+                  "REAL",
+                  "TIME"
+                ]
+              },
+              "initial": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "Optional initial value (BOOL, INT, DINT, REAL; TIME in milliseconds)."
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "description": "Output parameters, in call order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                "description": "Letters, digits and underscore; it does not start with a digit; 40 characters at most."
+              },
+              "type": {
+                "enum": [
+                  "BOOL",
+                  "INT",
+                  "DINT",
+                  "REAL",
+                  "TIME"
+                ]
+              },
+              "initial": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "Optional initial value (BOOL, INT, DINT, REAL; TIME in milliseconds)."
+              }
+            }
+          }
+        },
+        "statics": {
+          "type": "array",
+          "description": "Internal variables kept between scans, including one TIMER or COUNTER per timer or counter instruction.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                "description": "Letters, digits and underscore; it does not start with a digit; 40 characters at most."
+              },
+              "type": {
+                "enum": [
+                  "BOOL",
+                  "INT",
+                  "DINT",
+                  "REAL",
+                  "TIME",
+                  "TIMER",
+                  "COUNTER"
+                ]
+              },
+              "initial": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "Optional initial value (BOOL, INT, DINT, REAL; TIME in milliseconds)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "networks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Networks (TIA) or rungs (Logix), evaluated in order once per scan.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "conditions",
+          "outputs"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Short title, in Spanish."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "operand"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "NO",
+                        "NC"
+                      ],
+                      "description": "NO = normally open contact; NC = normally closed contact."
+                    },
+                    "operand": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                      "description": "A BOOL variable, or the output of a timer or counter: <instance>.Q."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "operand",
+                    "memory"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "P",
+                        "N"
+                      ],
+                      "description": "P = rising edge of the operand; N = falling edge."
+                    },
+                    "operand": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                      "description": "The BOOL variable whose edge is detected."
+                    },
+                    "memory": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                      "description": "A static BOOL used only by this edge, to remember the previous state."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "left",
+                    "right"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "EQ",
+                        "NE",
+                        "GT",
+                        "GE",
+                        "LT",
+                        "LE"
+                      ],
+                      "description": "Comparison left <op> right."
+                    },
+                    "left": {
+                      "type": "string",
+                      "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                      "description": "A numeric variable, <counter>.CV, <timer>.ET or a numeric literal."
+                    },
+                    "right": {
+                      "type": "string",
+                      "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                      "description": "A numeric variable, <counter>.CV, <timer>.ET or a numeric literal."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "branches"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "const": "OR"
+                    },
+                    "branches": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "instruction",
+                                "operand"
+                              ],
+                              "properties": {
+                                "instruction": {
+                                  "enum": [
+                                    "NO",
+                                    "NC"
+                                  ],
+                                  "description": "NO = normally open contact; NC = normally closed contact."
+                                },
+                                "operand": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                                  "description": "A BOOL variable, or the output of a timer or counter: <instance>.Q."
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "instruction",
+                                "operand",
+                                "memory"
+                              ],
+                              "properties": {
+                                "instruction": {
+                                  "enum": [
+                                    "P",
+                                    "N"
+                                  ],
+                                  "description": "P = rising edge of the operand; N = falling edge."
+                                },
+                                "operand": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                                  "description": "The BOOL variable whose edge is detected."
+                                },
+                                "memory": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                                  "description": "A static BOOL used only by this edge, to remember the previous state."
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "instruction",
+                                "left",
+                                "right"
+                              ],
+                              "properties": {
+                                "instruction": {
+                                  "enum": [
+                                    "EQ",
+                                    "NE",
+                                    "GT",
+                                    "GE",
+                                    "LT",
+                                    "LE"
+                                  ],
+                                  "description": "Comparison left <op> right."
+                                },
+                                "left": {
+                                  "type": "string",
+                                  "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                                  "description": "A numeric variable, <counter>.CV, <timer>.ET or a numeric literal."
+                                },
+                                "right": {
+                                  "type": "string",
+                                  "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                                  "description": "A numeric variable, <counter>.CV, <timer>.ET or a numeric literal."
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "instruction",
+                                "branches"
+                              ],
+                              "properties": {
+                                "instruction": {
+                                  "const": "OR"
+                                },
+                                "branches": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "items": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "additionalProperties": false,
+                                          "required": [
+                                            "instruction",
+                                            "operand"
+                                          ],
+                                          "properties": {
+                                            "instruction": {
+                                              "enum": [
+                                                "NO",
+                                                "NC"
+                                              ],
+                                              "description": "NO = normally open contact; NC = normally closed contact."
+                                            },
+                                            "operand": {
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                                              "description": "A BOOL variable, or the output of a timer or counter: <instance>.Q."
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "object",
+                                          "additionalProperties": false,
+                                          "required": [
+                                            "instruction",
+                                            "operand",
+                                            "memory"
+                                          ],
+                                          "properties": {
+                                            "instruction": {
+                                              "enum": [
+                                                "P",
+                                                "N"
+                                              ],
+                                              "description": "P = rising edge of the operand; N = falling edge."
+                                            },
+                                            "operand": {
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                                              "description": "The BOOL variable whose edge is detected."
+                                            },
+                                            "memory": {
+                                              "type": "string",
+                                              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                                              "description": "A static BOOL used only by this edge, to remember the previous state."
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "type": "object",
+                                          "additionalProperties": false,
+                                          "required": [
+                                            "instruction",
+                                            "left",
+                                            "right"
+                                          ],
+                                          "properties": {
+                                            "instruction": {
+                                              "enum": [
+                                                "EQ",
+                                                "NE",
+                                                "GT",
+                                                "GE",
+                                                "LT",
+                                                "LE"
+                                              ],
+                                              "description": "Comparison left <op> right."
+                                            },
+                                            "left": {
+                                              "type": "string",
+                                              "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                                              "description": "A numeric variable, <counter>.CV, <timer>.ET or a numeric literal."
+                                            },
+                                            "right": {
+                                              "type": "string",
+                                              "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                                              "description": "A numeric variable, <counter>.CV, <timer>.ET or a numeric literal."
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "description": "Two or more branches in parallel; each branch is a series."
+                                }
+                              },
+                              "description": "Parallel branches (second level: its branches hold no further parallel)."
+                            }
+                          ]
+                        }
+                      },
+                      "description": "Two or more branches in parallel; each branch is a series."
+                    }
+                  },
+                  "description": "Parallel branches (first level)."
+                }
+              ]
+            },
+            "description": "Series of conditions from the left rail to the outputs. Empty = the outputs are always energized. Parallel branches nest at most two levels."
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "description": "One or more instructions driven by the conditions, in parallel.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "operand"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "COIL",
+                        "SET",
+                        "RESET"
+                      ],
+                      "description": "COIL follows the rung; SET and RESET latch."
+                    },
+                    "operand": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                      "description": "The BOOL variable that is written."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "instance",
+                    "preset_ms"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "TON",
+                        "TOF"
+                      ],
+                      "description": "On-delay or off-delay timer driven by the rung."
+                    },
+                    "instance": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                      "description": "A static of type TIMER, used by this instruction only. Read it elsewhere as <instance>.Q (BOOL) and <instance>.ET (elapsed ms)."
+                    },
+                    "preset_ms": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 86400000,
+                      "description": "Preset in milliseconds."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "instance",
+                    "preset",
+                    "reset"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "CTU",
+                        "CTD"
+                      ],
+                      "description": "CTU counts up on each rising edge of the rung, Q when CV >= preset. CTD counts down, Q when CV <= 0."
+                    },
+                    "instance": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                      "description": "A static of type COUNTER, used by this instruction only. Read it elsewhere as <instance>.Q (BOOL) and <instance>.CV (count)."
+                    },
+                    "preset": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 32767
+                    },
+                    "reset": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?$",
+                      "description": "BOOL operand. CTU: while true, CV = 0. CTD: while true, CV = preset (load)."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "in1",
+                    "in2",
+                    "out"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "enum": [
+                        "ADD",
+                        "SUB",
+                        "MUL",
+                        "DIV"
+                      ],
+                      "description": "out = in1 <op> in2 while the rung is true."
+                    },
+                    "in1": {
+                      "type": "string",
+                      "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                      "description": "Numeric variable or literal."
+                    },
+                    "in2": {
+                      "type": "string",
+                      "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                      "description": "Numeric variable or literal."
+                    },
+                    "out": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                      "description": "The numeric variable that receives the result."
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "instruction",
+                    "in",
+                    "out"
+                  ],
+                  "properties": {
+                    "instruction": {
+                      "const": "MOVE"
+                    },
+                    "in": {
+                      "type": "string",
+                      "pattern": "^([A-Za-z_][A-Za-z0-9_]{0,39}(\\.[A-Za-z]{1,3})?|-?[0-9]+(\\.[0-9]+)?)$",
+                      "description": "Numeric variable or literal."
+                    },
+                    "out": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+                      "description": "The numeric variable that receives the value while the rung is true."
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

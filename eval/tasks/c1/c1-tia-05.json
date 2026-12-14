@@ -1,0 +1,14 @@
+{
+  "id": "c1-tia-05",
+  "platform": "tia",
+  "prompt": "Siemens, proyecto Planta_Completa con 500 entradas digitales en un solo PLC, sin reserva.",
+  "expected": {
+    "fits": false,
+    "required": {
+      "DI": 500,
+      "DO": 0,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

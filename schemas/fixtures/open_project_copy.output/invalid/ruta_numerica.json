@@ -1,0 +1,10 @@
+{
+  "expected_path": "/project_path",
+  "instance": {
+    "opened": true,
+    "project_path": 7,
+    "controller": "",
+    "blocks": [],
+    "errors": []
+  }
+}

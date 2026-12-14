@@ -1,0 +1,24 @@
+{
+  "expected_path": "",
+  "instance": {
+    "platform": "tia",
+    "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ap20",
+    "block_name": "Motor_Retardo",
+    "network": {
+      "title": "Retardo de 8 s",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Enclavado"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Retardo",
+          "preset_ms": 8000
+        }
+      ]
+    }
+  }
+}

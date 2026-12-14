@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared by mcp-tia (net48) and mcp-logix (net8.0): contract types, session supervisor, MCP host. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>PlcMcp.Common</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The contract of schemas/ is embedded, never copied: one source for Python and C#. -->
+    <EmbeddedResource Include="..\..\..\schemas\*.schema.json" LogicalName="schemas/%(Filename)%(Extension)" Visible="false" />
+  </ItemGroup>
+</Project>

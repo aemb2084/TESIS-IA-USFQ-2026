@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/open_project_copy.output.schema.json",
+  "title": "open_project_copy output",
+  "description": "Output of the open_project_copy tool. project_path is the copy: every later tool call uses it, never the original.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "opened",
+    "project_path",
+    "controller",
+    "blocks",
+    "errors"
+  ],
+  "properties": {
+    "opened": {
+      "type": "boolean"
+    },
+    "project_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Path of the copy; null when nothing was copied."
+    },
+    "controller": {
+      "type": "string",
+      "description": "Catalog reference of the controller of the project; empty when unknown."
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "language"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "program",
+              "function_block",
+              "function",
+              "aoi",
+              "routine",
+              "data_block"
+            ]
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

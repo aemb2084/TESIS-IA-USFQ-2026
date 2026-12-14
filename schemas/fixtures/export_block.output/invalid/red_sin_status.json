@@ -1,0 +1,16 @@
+{
+  "expected_path": "/networks/0",
+  "instance": {
+    "name": "Motor",
+    "kind": "function_block",
+    "language": "LAD",
+    "interface": null,
+    "block": null,
+    "errors": [],
+    "networks": [
+      {
+        "index": 1
+      }
+    ]
+  }
+}

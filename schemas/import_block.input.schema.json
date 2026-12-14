@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/import_block.input.schema.json",
+  "title": "import_block input",
+  "description": "Input of the import_block tool of mcp-tia and mcp-logix: creates or replaces an FB (TIA) or AOI (Logix) from a ladder_block.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_path",
+    "block",
+    "overwrite"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    },
+    "project_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project file (.ap20 or .ACD)."
+    },
+    "block": {
+      "$ref": "ladder_block.schema.json"
+    },
+    "overwrite": {
+      "type": "boolean",
+      "description": "true replaces a block of the same name; false returns an error if it exists."
+    }
+  }
+}

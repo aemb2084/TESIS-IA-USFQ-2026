@@ -1,0 +1,15 @@
+{
+  "added": false,
+  "created": [],
+  "errors": [
+    {
+      "platform": "tia",
+      "location": {
+        "block": "Motor_Retardo"
+      },
+      "kind": "other",
+      "message": "El bloque Motor_Retardo ya existe; no se reemplaza sin confirmación.",
+      "original_message": ""
+    }
+  ]
+}

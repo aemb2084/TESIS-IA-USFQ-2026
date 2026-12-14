@@ -1,0 +1,57 @@
+{
+  "name": "Retardo_Conexion",
+  "description": "Retardo a la conexión de 3 s.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Marcha",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Motor",
+        "type": "BOOL"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Retardo",
+        "type": "TIMER"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Retardo de 3 s",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Marcha"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Retardo",
+          "preset_ms": 300
+        }
+      ]
+    },
+    {
+      "title": "Motor",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Retardo.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Motor"
+        }
+      ]
+    }
+  ]
+}

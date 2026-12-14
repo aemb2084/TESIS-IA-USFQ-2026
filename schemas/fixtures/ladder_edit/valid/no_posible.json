@@ -1,0 +1,8 @@
+{
+  "possible": false,
+  "explanation": "El cambio pide una regulación PID, que el Ladder neutral no tiene.",
+  "changed_networks": [],
+  "added_networks": [],
+  "removed_networks": [],
+  "block": null
+}

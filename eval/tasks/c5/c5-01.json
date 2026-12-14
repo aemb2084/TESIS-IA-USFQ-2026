@@ -1,0 +1,93 @@
+{
+  "id": "c5-01",
+  "capability": "c5",
+  "level": "basico",
+  "title": "Arranque y paro con enclavamiento",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Arranque_Paro para el mando de un motor con dos pulsadores. Entradas, en este orden: Arranque (BOOL) y Paro (BOOL); las dos valen verdadero mientras su pulsador está presionado. Salida: Motor (BOOL). Al pulsar Arranque el motor se enciende y sigue encendido al soltarlo. Al pulsar Paro el motor se apaga y sigue apagado al soltarlo. Si se pulsan los dos a la vez, el motor queda apagado.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Arranque",
+        "type": "BOOL"
+      },
+      {
+        "name": "Paro",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Motor",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Reposo",
+        "advance_ms": 50,
+        "inputs": {},
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Se pulsa Arranque",
+        "advance_ms": 100,
+        "inputs": {
+          "Arranque": true
+        },
+        "expected": {
+          "Motor": true
+        }
+      },
+      {
+        "note": "Se suelta Arranque",
+        "advance_ms": 500,
+        "inputs": {
+          "Arranque": false
+        },
+        "expected": {
+          "Motor": true
+        }
+      },
+      {
+        "note": "Se pulsa Paro",
+        "advance_ms": 100,
+        "inputs": {
+          "Paro": true
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Se suelta Paro",
+        "advance_ms": 500,
+        "inputs": {
+          "Paro": false
+        },
+        "expected": {
+          "Motor": false
+        }
+      },
+      {
+        "note": "Los dos a la vez",
+        "advance_ms": 100,
+        "inputs": {
+          "Arranque": true,
+          "Paro": true
+        },
+        "expected": {
+          "Motor": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Own reference file of TESIS-TASK-C5-FACTIBILIDAD: the network that calls Motor_FB from Main [OB1]. -->
+<SW.Blocks.CompileUnit ID="0" CompositionName="CompileUnits">
+  <AttributeList>
+    <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21"><Symbol><Component Name="DI_000" /></Symbol></Access>
+    <Access Scope="GlobalVariable" UId="22"><Symbol><Component Name="DI_001" /></Symbol></Access>
+    <Access Scope="GlobalVariable" UId="23"><Symbol><Component Name="DO_000" /></Symbol></Access>
+    <Call UId="24">
+      <CallInfo Name="Motor_FB" BlockType="FB">
+        <Instance Scope="GlobalVariable" UId="25"><Component Name="Motor_DB" /></Instance>
+        <Parameter Name="Arranque" Section="Input" Type="Bool" />
+        <Parameter Name="Paro" Section="Input" Type="Bool" />
+        <Parameter Name="Motor" Section="Output" Type="Bool" />
+      </CallInfo>
+    </Call>
+  </Parts>
+  <Wires>
+    <Wire UId="26"><Powerrail /><NameCon UId="24" Name="en" /></Wire>
+    <Wire UId="27"><IdentCon UId="21" /><NameCon UId="24" Name="Arranque" /></Wire>
+    <Wire UId="28"><IdentCon UId="22" /><NameCon UId="24" Name="Paro" /></Wire>
+    <Wire UId="29"><NameCon UId="24" Name="Motor" /><IdentCon UId="23" /></Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+    <ProgrammingLanguage>LAD</ProgrammingLanguage>
+  </AttributeList>
+</SW.Blocks.CompileUnit>

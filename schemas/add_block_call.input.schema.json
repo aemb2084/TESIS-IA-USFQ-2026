@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/add_block_call.input.schema.json",
+  "title": "add_block_call input",
+  "description": "Input of the add_block_call tool of mcp-tia and mcp-logix: appends one network (TIA) or rung (Logix) that calls an FB or AOI, and creates its instance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "project_path",
+    "target_block",
+    "block_name",
+    "instance_name",
+    "arguments"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38. It must be the platform of the server."
+    },
+    "project_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project file (.ap20 or .ACD)."
+    },
+    "target_block": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Block (TIA, e.g. Main) or routine (Logix, e.g. MainRoutine) that receives the call."
+    },
+    "block_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+      "description": "The FB or AOI to call."
+    },
+    "instance_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+      "description": "Instance DB (TIA) or tag of the AOI type (Logix); it is created if it does not exist."
+    },
+    "arguments": {
+      "type": "array",
+      "description": "One entry per parameter of the block, with the tag or literal wired to it.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parameter",
+          "operand"
+        ],
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$",
+            "description": "Parameter of the block."
+          },
+          "operand": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

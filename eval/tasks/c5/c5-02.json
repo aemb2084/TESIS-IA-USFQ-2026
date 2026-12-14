@@ -1,0 +1,131 @@
+{
+  "id": "c5-02",
+  "capability": "c5",
+  "level": "basico",
+  "title": "Inversión de giro con enclavamiento cruzado",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Inversion_Giro para un motor con dos sentidos de giro. Entradas, en este orden: Adelante (BOOL), Atras (BOOL) y Paro (BOOL); valen verdadero mientras su pulsador está presionado. Salidas, en este orden: Giro_Adelante (BOOL) y Giro_Atras (BOOL). Al pulsar Adelante se activa Giro_Adelante y queda enclavado; al pulsar Atras se activa Giro_Atras y queda enclavado. Nunca pueden estar activos los dos sentidos: mientras un sentido está activo, pulsar el otro no tiene efecto; hay que pulsar Paro primero. Paro desactiva los dos sentidos.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Adelante",
+        "type": "BOOL"
+      },
+      {
+        "name": "Atras",
+        "type": "BOOL"
+      },
+      {
+        "name": "Paro",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Giro_Adelante",
+        "type": "BOOL"
+      },
+      {
+        "name": "Giro_Atras",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Se pulsa Adelante",
+        "advance_ms": 100,
+        "inputs": {
+          "Adelante": true
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta",
+        "advance_ms": 200,
+        "inputs": {
+          "Adelante": false
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se pulsa Atras con el motor girando adelante: no tiene efecto",
+        "advance_ms": 200,
+        "inputs": {
+          "Atras": true
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta Atras",
+        "advance_ms": 100,
+        "inputs": {
+          "Atras": false
+        },
+        "expected": {
+          "Giro_Adelante": true,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Paro",
+        "advance_ms": 100,
+        "inputs": {
+          "Paro": true
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se suelta Paro",
+        "advance_ms": 100,
+        "inputs": {
+          "Paro": false
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": false
+        }
+      },
+      {
+        "note": "Se pulsa Atras",
+        "advance_ms": 100,
+        "inputs": {
+          "Atras": true
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": true
+        }
+      },
+      {
+        "note": "Se suelta y se pulsa Adelante: no tiene efecto",
+        "advance_ms": 200,
+        "inputs": {
+          "Atras": false,
+          "Adelante": true
+        },
+        "expected": {
+          "Giro_Adelante": false,
+          "Giro_Atras": true
+        }
+      }
+    ]
+  }
+}

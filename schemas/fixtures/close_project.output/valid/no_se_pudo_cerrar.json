@@ -1,0 +1,13 @@
+{
+  "closed": false,
+  "project_path": "D:/PLC-Agent/20261126-193930-01/iter-1/Mezcladora_01.ACD",
+  "errors": [
+    {
+      "platform": "logix",
+      "location": {},
+      "kind": "other",
+      "message": "No se pudo guardar y cerrar el proyecto; sigue abierto en la sesión del agente.",
+      "original_message": "LogixSdkException: The project could not be saved."
+    }
+  ]
+}

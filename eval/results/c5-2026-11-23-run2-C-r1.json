@@ -1,0 +1,457 @@
+{
+  "capability": "c5",
+  "version": "0.25.1",
+  "model": "qwen2.5-coder:32b",
+  "date": "2026-11-23T21:29:31Z",
+  "config": "C",
+  "repetition": 1,
+  "max_iterations": 5,
+  "candidates": 3,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 10,
+    "passed": 0,
+    "compiled": 7,
+    "functional_passed": 0,
+    "first_attempt": 0,
+    "mean_iterations": null,
+    "rejections_by_source": {
+      "contract": 5,
+      "verifier": 12,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 32
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-logix-01",
+      "problem": "c5-01",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Motor» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "proposals": 9,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 2
+        }
+      ],
+      "seconds": 912.03,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-02",
+      "problem": "c5-02",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Giro_Adelante» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "proposals": 12,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 9
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 6
+        }
+      ],
+      "seconds": 1483.55,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-03",
+      "problem": "c5-03",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 3 «Sirena» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "proposals": 14,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 1
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 7
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 3
+        }
+      ],
+      "seconds": 1413.32,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-04",
+      "problem": "c5-04",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": false,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): RESET necesita un operando BOOL y «Temporizador_Marcha» es TIMER.",
+      "iterations": 5,
+      "proposals": 10,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 1
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 5,
+          "source": "verifier",
+          "errors": 1
+        }
+      ],
+      "seconds": 963.51,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-05",
+      "problem": "c5-05",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Linea» debía ser verdadero y fue falso.",
+      "iterations": 5,
+      "proposals": 12,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 13
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 13
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 10
+        }
+      ],
+      "seconds": 2204.38,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-06",
+      "problem": "c5-06",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": false,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El operando «true» no está declarado en la interfaz del bloque.",
+      "iterations": 5,
+      "proposals": 12,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 2
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 2
+        },
+        {
+          "iteration": 4,
+          "source": "verifier",
+          "errors": 4
+        }
+      ],
+      "seconds": 1476.1,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-07",
+      "problem": "c5-07",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [
+        "movimientos"
+      ],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 2 «Piezas» debía ser 1 y fue 0.",
+      "iterations": 5,
+      "proposals": 8,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 3
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 17
+        }
+      ],
+      "seconds": 1194.26,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-08",
+      "problem": "c5-08",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": false,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): P necesita como memoria una variable interna BOOL propia y «RelojVerde» no lo es.",
+      "iterations": 5,
+      "proposals": 12,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 2,
+          "source": "verifier",
+          "errors": 3
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 4,
+          "source": "contract",
+          "errors": 1
+        },
+        {
+          "iteration": 5,
+          "source": "verifier",
+          "errors": 3
+        }
+      ],
+      "seconds": 2157.05,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-09",
+      "problem": "c5-09",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Bomba» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "proposals": 12,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 3,
+          "source": "simulation",
+          "errors": 6
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 5
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 5
+        }
+      ],
+      "seconds": 1098.39,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-10",
+      "problem": "c5-10",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [
+        "flancos"
+      ],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Bomba_2» debía ser falso y fue verdadero.",
+      "iterations": 5,
+      "proposals": 14,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 10
+        },
+        {
+          "iteration": 2,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 3,
+          "source": "verifier",
+          "errors": 1
+        },
+        {
+          "iteration": 4,
+          "source": "simulation",
+          "errors": 4
+        },
+        {
+          "iteration": 5,
+          "source": "simulation",
+          "errors": 7
+        }
+      ],
+      "seconds": 1592.08,
+      "cost_usd": 0.0
+    }
+  ]
+}

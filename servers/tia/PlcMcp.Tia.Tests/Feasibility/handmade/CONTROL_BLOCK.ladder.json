@@ -1,0 +1,32 @@
+{
+  "name": "CONTROL_BLOCK",
+  "description": "",
+  "interface": {
+    "inputs": [
+      { "name": "ON", "type": "BOOL" },
+      { "name": "OFF", "type": "BOOL" }
+    ],
+    "outputs": [
+      { "name": "OUT", "type": "BOOL" }
+    ],
+    "statics": []
+  },
+  "networks": [
+    {
+      "title": "",
+      "conditions": [
+        {
+          "instruction": "OR",
+          "branches": [
+            [ { "instruction": "NO", "operand": "ON" } ],
+            [ { "instruction": "NO", "operand": "OUT" } ]
+          ]
+        },
+        { "instruction": "NC", "operand": "OFF" }
+      ],
+      "outputs": [
+        { "instruction": "COIL", "operand": "OUT" }
+      ]
+    }
+  ]
+}

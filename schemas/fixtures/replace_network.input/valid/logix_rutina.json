@@ -1,0 +1,22 @@
+{
+  "platform": "logix",
+  "project_path": "D:/PLC-Agent/proyectos/Mezcladora_01/Mezcladora_01.ACD",
+  "block_name": "MainRoutine",
+  "program": "MainProgram",
+  "index": 0,
+  "network": {
+    "title": "Permiso de marcha",
+    "conditions": [
+      {
+        "instruction": "NO",
+        "operand": "DI_001"
+      }
+    ],
+    "outputs": [
+      {
+        "instruction": "COIL",
+        "operand": "DO_000"
+      }
+    ]
+  }
+}

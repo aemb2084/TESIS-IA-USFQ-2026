@@ -1,0 +1,14 @@
+{
+  "id": "c1-tia-02",
+  "platform": "tia",
+  "prompt": "Siemens, proyecto Bombeo_Simple: 9 DI y 4 DO, reserva del 20 %.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 11,
+      "DO": 5,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

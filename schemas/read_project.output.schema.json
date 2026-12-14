@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/read_project.output.schema.json",
+  "title": "read_project output",
+  "description": "Output of the read_project tool: the structure of a project (controller, modules, tags and blocks with their interface), without logic. The names of controller and modules are those of project_model, so that a project created by create_project can be compared with what is read.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "controller",
+    "modules",
+    "tags",
+    "blocks",
+    "errors"
+  ],
+  "properties": {
+    "controller": {
+      "description": "null when the project could not be read.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "catalog_ref",
+            "firmware",
+            "ip"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "catalog_ref": {
+              "type": "string",
+              "description": "Article or catalog number, as in project_model."
+            },
+            "firmware": {
+              "type": "string",
+              "description": "Firmware version (TIA) or major revision (Logix); empty when unknown."
+            },
+            "ip": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "IP address of the controller; null when the project has none."
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "modules": {
+      "type": "array",
+      "description": "Modules with an article number of their own, without the controller. Built-in I/O of a compact CPU is not a module.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "catalog_ref",
+          "name"
+        ],
+        "properties": {
+          "slot": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "catalog_ref": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "address",
+          "scope"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Data type as the platform names it; empty for a Logix alias tag."
+          },
+          "address": {
+            "type": "string",
+            "description": "Logical address (TIA, %I0.0) or alias target (Logix, Local:1:I.Data.0); empty when the tag has none."
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "description": "controller, or the name of the program that owns the tag (Logix)."
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "language",
+          "interface"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "program",
+              "function_block",
+              "function",
+              "aoi",
+              "routine",
+              "data_block"
+            ],
+            "description": "As in list_blocks: program = OB (TIA) or program (Logix)."
+          },
+          "language": {
+            "type": "string",
+            "description": "As the platform names it: LAD, SCL, DB, RLL, ST…; empty when it has none."
+          },
+          "program": {
+            "type": "string",
+            "description": "Logix only: the program that owns a routine."
+          },
+          "interface": {
+            "description": "null when the block has no interface (programs and routines of Logix) or it could not be read (see note).",
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "inputs",
+                  "outputs",
+                  "statics"
+                ],
+                "properties": {
+                  "inputs": {
+                    "type": "array",
+                    "description": "Input parameters, in call order.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Data type as the platform names it (Bool, BOOL, TON_TIME, a user type…). It is text: types outside the neutral Ladder are not converted."
+                        }
+                      }
+                    }
+                  },
+                  "outputs": {
+                    "type": "array",
+                    "description": "Output parameters, in call order.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Data type as the platform names it (Bool, BOOL, TON_TIME, a user type…). It is text: types outside the neutral Ladder are not converted."
+                        }
+                      }
+                    }
+                  },
+                  "statics": {
+                    "type": "array",
+                    "description": "Internal variables: statics (TIA) or local tags (Logix).",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Data type as the platform names it (Bool, BOOL, TON_TIME, a user type…). It is text: types outside the neutral Ladder are not converted."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "description": "Why the interface could not be read, for the engineer."
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Workspace root. It is not a package: it ties the Python members together and holds the shared
+# tool configuration. The product version lives here and in Directory.Build.props.
+[project]
+name = "tesis-usfq"
+version = "0.33.1"
+requires-python = ">=3.14,<3.15"
+dependencies = ["plc-agent", "mcp-dominio", "plc-contract", "plc-eval"]
+
+[dependency-groups]
+dev = ["jsonschema>=4.25", "pytest>=8.4", "ruff>=0.13"]
+
+[tool.uv]
+package = false
+# The repository (D:) and the uv cache (C:) are on different drives, so hard links fail.
+link-mode = "copy"
+
+[tool.uv.workspace]
+members = ["agent", "servers/dominio", "schemas", "eval"]
+
+[tool.uv.sources]
+plc-agent = { workspace = true }
+mcp-dominio = { workspace = true }
+plc-contract = { workspace = true }
+plc-eval = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["docs", "paper", "INFO"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["plc_agent", "mcp_dominio", "plc_contract", "plc_eval", "fakes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "schemas/tests", "agent/tests", "servers/dominio/tests", "eval/tests"]
+pythonpath = ["agent/tests"]
+addopts = ["--import-mode=importlib", "-m", "not platform and not e2e"]
+markers = [
+    "platform: needs TIA Portal V20 or Studio 5000 V38 on the author's machine (run by hand)",
+    "e2e: end-to-end run with the language model and a platform (run by hand)",
+]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Own reference file of TESIS-TASK-C5-FACTIBILIDAD: written by hand for this project. -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="38.01" TargetType="Rung" TargetCount="1" ContainsContext="true" ExportOptions="NoRawData L5KData DecoratedData Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Contexto">
+<Programs Use="Context">
+<Program Use="Context" Name="MainProgram">
+<Routines Use="Context">
+<Routine Use="Context" Name="MainRoutine">
+<RLLContent Use="Context">
+<Rung Use="Target" Number="0" Type="N">
+<Text><![CDATA[Motor_AOI(Motor_01,DI_000,DI_001,DO_000);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

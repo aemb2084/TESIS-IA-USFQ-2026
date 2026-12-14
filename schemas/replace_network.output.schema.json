@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/replace_network.output.schema.json",
+  "title": "replace_network output",
+  "description": "Output of the replace_network tool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "replaced",
+    "index",
+    "errors"
+  ],
+  "properties": {
+    "replaced": {
+      "type": "boolean"
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The index that was asked for."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

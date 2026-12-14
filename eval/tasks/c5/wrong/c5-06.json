@@ -1,0 +1,81 @@
+{
+  "name": "Intermitente",
+  "description": "Luz intermitente: 1 s encendida y 1 s apagada.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Habilitar",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Luz",
+        "type": "BOOL"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Tiempo_Encendida",
+        "type": "TIMER"
+      },
+      {
+        "name": "Tiempo_Apagada",
+        "type": "TIMER"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Tiempo encendida",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Habilitar"
+        },
+        {
+          "instruction": "NC",
+          "operand": "Tiempo_Apagada.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Tiempo_Encendida",
+          "preset_ms": 1000
+        }
+      ]
+    },
+    {
+      "title": "Tiempo apagada",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Tiempo_Encendida.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Tiempo_Apagada",
+          "preset_ms": 1000
+        }
+      ]
+    },
+    {
+      "title": "Luz",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Habilitar"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Luz"
+        }
+      ]
+    }
+  ]
+}

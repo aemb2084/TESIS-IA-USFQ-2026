@@ -1,0 +1,111 @@
+{
+  "id": "c5-05",
+  "capability": "c5",
+  "level": "intermedio",
+  "title": "Arranque estrella-triángulo",
+  "uses": [],
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "prompt": "Crea un bloque llamado Estrella_Triangulo para el arranque de un motor. Entradas, en este orden: Arranque (BOOL) y Paro (BOOL), verdaderas mientras su pulsador está presionado. Salidas, en este orden: Linea (BOOL), Estrella (BOOL) y Triangulo (BOOL), una por contactor. Al pulsar Arranque se activan Linea y Estrella y quedan enclavadas. A los 5 segundos de activarse Linea se desactiva Estrella y se activa Triangulo. Estrella y Triangulo nunca pueden estar activas a la vez. Paro desactiva las tres salidas y el siguiente arranque empieza otra vez en estrella.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Arranque",
+        "type": "BOOL"
+      },
+      {
+        "name": "Paro",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Linea",
+        "type": "BOOL"
+      },
+      {
+        "name": "Estrella",
+        "type": "BOOL"
+      },
+      {
+        "name": "Triangulo",
+        "type": "BOOL"
+      }
+    ]
+  },
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Se pulsa Arranque",
+        "advance_ms": 200,
+        "inputs": {
+          "Arranque": true
+        },
+        "expected": {
+          "Linea": true,
+          "Estrella": true,
+          "Triangulo": false
+        }
+      },
+      {
+        "note": "Se suelta; sigue en estrella",
+        "advance_ms": 4500,
+        "inputs": {
+          "Arranque": false
+        },
+        "expected": {
+          "Linea": true,
+          "Estrella": true,
+          "Triangulo": false
+        }
+      },
+      {
+        "note": "Pasan los 5 s: triángulo",
+        "advance_ms": 600,
+        "inputs": {},
+        "expected": {
+          "Linea": true,
+          "Estrella": false,
+          "Triangulo": true
+        }
+      },
+      {
+        "note": "Sigue en triángulo",
+        "advance_ms": 3000,
+        "inputs": {},
+        "expected": {
+          "Linea": true,
+          "Estrella": false,
+          "Triangulo": true
+        }
+      },
+      {
+        "note": "Paro",
+        "advance_ms": 100,
+        "inputs": {
+          "Paro": true
+        },
+        "expected": {
+          "Linea": false,
+          "Estrella": false,
+          "Triangulo": false
+        }
+      },
+      {
+        "note": "Nuevo arranque: otra vez en estrella",
+        "advance_ms": 1000,
+        "inputs": {
+          "Paro": false,
+          "Arranque": true
+        },
+        "expected": {
+          "Linea": true,
+          "Estrella": true,
+          "Triangulo": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/compile_project.input.schema.json",
+  "title": "compile_project input",
+  "description": "Input of the compile_project tool of mcp-tia and mcp-logix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_path"
+  ],
+  "properties": {
+    "project_path": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "expected_path": "/errors/0/kind",
+  "instance": {
+    "success": false,
+    "errors": [
+      {
+        "platform": "tia",
+        "location": {
+          "block": "Motor_FC",
+          "network": 2
+        },
+        "kind": "fatal",
+        "message": "Operando no definido",
+        "original_message": "Operand \"Arranque\" is not defined"
+      }
+    ],
+    "warnings": [],
+    "elapsed_s": 1
+  }
+}

@@ -1,0 +1,7 @@
+# Texto siempre con finales LF en el repositorio y en la copia de trabajo (.editorconfig):
+# ruff format, dotnet format y los scripts de shell lo esperan así.
+* text=auto eol=lf
+*.sh text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,17 @@
+{
+  "updated": [
+    {
+      "name": "DI_005",
+      "new_name": "DI_005",
+      "renamed": false,
+      "commented": true
+    }
+  ],
+  "not_updated": [
+    {
+      "name": "DI_005",
+      "manual_instruction": "Studio 5000 no permite renombrar un tag por su SDK. En Controller Tags cambie el nombre de DI_005 a Bomba_Acido_Marcha."
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "c1-tia-01",
+  "platform": "tia",
+  "prompt": "Necesito un proyecto nuevo de Siemens llamado Mezcladora_01 con 24 entradas digitales, 10 salidas digitales, 4 entradas analógicas y 2 salidas analógicas, con 20 % de reserva.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 29,
+      "DO": 12,
+      "AI": 5,
+      "AO": 3
+    }
+  }
+}

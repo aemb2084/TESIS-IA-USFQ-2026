@@ -1,0 +1,51 @@
+{
+  "expected_path": "/networks/0",
+  "instance": {
+    "name": "Motor",
+    "kind": "function_block",
+    "language": "LAD",
+    "interface": null,
+    "block": null,
+    "errors": [],
+    "networks": [
+      {
+        "index": 1,
+        "status": "unsupported",
+        "reason": "x",
+        "source": "y",
+        "network": {
+          "title": "Enclavamiento del motor",
+          "conditions": [
+            {
+              "instruction": "OR",
+              "branches": [
+                [
+                  {
+                    "instruction": "NO",
+                    "operand": "Arranque"
+                  }
+                ],
+                [
+                  {
+                    "instruction": "NO",
+                    "operand": "Motor"
+                  }
+                ]
+              ]
+            },
+            {
+              "instruction": "NC",
+              "operand": "Paro"
+            }
+          ],
+          "outputs": [
+            {
+              "instruction": "COIL",
+              "operand": "Motor"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

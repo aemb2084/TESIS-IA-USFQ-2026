@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/import_block.output.schema.json",
+  "title": "import_block output",
+  "description": "Output of the import_block tool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "imported",
+    "block_name",
+    "created",
+    "errors"
+  ],
+  "properties": {
+    "imported": {
+      "type": "boolean"
+    },
+    "block_name": {
+      "type": "string"
+    },
+    "created": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "What the call created, e.g. block:Motor, instance:Motor_01, program:MainProgram."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

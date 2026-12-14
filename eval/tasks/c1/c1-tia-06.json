@@ -1,0 +1,14 @@
+{
+  "id": "c1-tia-06",
+  "platform": "tia",
+  "prompt": "Proyecto Linea_Envasado en TIA Portal: 300 DI y 200 DO con 20 % de reserva.",
+  "expected": {
+    "fits": false,
+    "required": {
+      "DI": 360,
+      "DO": 240,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "capability": "c5",
+  "version": "0.26.0",
+  "model": "qwen3-coder:30b",
+  "date": "2026-11-25T18:56:36Z",
+  "config": "A",
+  "repetition": 2,
+  "max_iterations": 1,
+  "candidates": 1,
+  "cost_usd": 0.0,
+  "summary": {
+    "tasks": 10,
+    "passed": 0,
+    "compiled": 4,
+    "functional_passed": 0,
+    "first_attempt": 0,
+    "mean_iterations": null,
+    "rejections_by_source": {
+      "contract": 4,
+      "verifier": 2,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 4
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-logix-01",
+      "problem": "c5-01",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/0/conditions/1: {'instruction': 'OR', 'branches': [[{'instruction': 'NO', 'operand': 'Paro'}]]} is not valid under any of the given schemas",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 59.88,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-02",
+      "problem": "c5-02",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Giro_Adelante» debía ser verdadero y fue falso.",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 6
+        }
+      ],
+      "seconds": 70.03,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-03",
+      "problem": "c5-03",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 1 «Alarma» debía ser falso y fue verdadero.",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 7
+        }
+      ],
+      "seconds": 76.4,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-04",
+      "problem": "c5-04",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/1/conditions/1: {'instruction': 'OR', 'branches': [[{'instruction': 'NO', 'operand': 'Marcha'}]]} is not valid under any of the given schemas",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 61.09,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-05",
+      "problem": "c5-05",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/3/outputs/0: {'instruction': 'TON', 'instance': '', 'preset_ms': 5000} is not valid under any of the given schemas",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 67.12,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-06",
+      "problem": "c5-06",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): RESET necesita un operando BOOL y «Temporizador» es TIMER.",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 3
+        }
+      ],
+      "seconds": 68.81,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-07",
+      "problem": "c5-07",
+      "platform": "logix",
+      "level": "intermedio",
+      "uses": [
+        "movimientos"
+      ],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): El bloque no cumple el contrato: /networks/3/outputs/0: {'instruction': 'COIL', 'operand': ''} is not valid under any of the given schemas",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "contract",
+          "errors": 1
+        }
+      ],
+      "seconds": 63.2,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-08",
+      "problem": "c5-08",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": false,
+      "functional_passed": null,
+      "status": "not_compiled",
+      "reason": "no compiló (not_compiled): EQ solo tiene literales; al menos un operando debe ser una variable.",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "verifier",
+          "errors": 9
+        }
+      ],
+      "seconds": 78.87,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-09",
+      "problem": "c5-09",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 3 «Bomba» debía ser verdadero y fue falso.",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 4
+        }
+      ],
+      "seconds": 69.41,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "c5-logix-10",
+      "problem": "c5-10",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [
+        "flancos"
+      ],
+      "passed": false,
+      "compiled": true,
+      "functional_passed": false,
+      "status": "not_correct",
+      "reason": "compiló, pero no pasó la simulación: En el paso 2 «Bomba_2» debía ser falso y fue verdadero.",
+      "iterations": 1,
+      "proposals": 1,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 8
+        }
+      ],
+      "seconds": 70.16,
+      "cost_usd": 0.0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "controller": {
+    "name": "G2_PLC_1",
+    "catalog_ref": "6ES7 212-1BG50-0XB0",
+    "firmware": "V1.0",
+    "ip": "192.168.0.1"
+  },
+  "modules": [],
+  "tags": [
+    {
+      "name": "CONTROL",
+      "type": "\"ON_OFF\"",
+      "address": "%I0.0",
+      "scope": "controller"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "CONTROL_BLOCK",
+      "kind": "function_block",
+      "language": "LAD",
+      "interface": {
+        "inputs": [
+          {
+            "name": "ON",
+            "type": "Bool"
+          },
+          {
+            "name": "OFF",
+            "type": "Bool"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "OUT",
+            "type": "Bool"
+          }
+        ],
+        "statics": []
+      }
+    },
+    {
+      "name": "Bloque_Con_Error",
+      "kind": "function_block",
+      "language": "LAD",
+      "interface": null,
+      "note": "No se pudo leer la interfaz: el bloque no compila."
+    }
+  ],
+  "errors": []
+}

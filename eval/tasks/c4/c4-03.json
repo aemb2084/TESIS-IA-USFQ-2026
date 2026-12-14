@@ -1,0 +1,167 @@
+{
+  "id": "c4-03",
+  "capability": "c4",
+  "kind": "agregar_red",
+  "title": "Paro de la bomba por sensor en falla",
+  "platforms": [
+    "tia",
+    "logix"
+  ],
+  "start_from": "c5-09",
+  "prompt": "En Nivel_Histeresis, agrega una red al final que pare la bomba cuando el nivel medido sea menor que 0.0, que es lo que entrega el sensor cuando falla. Lo demás queda igual.",
+  "block": {
+    "name": "Nivel_Histeresis",
+    "description": "Control de nivel de un tanque con histéresis.",
+    "interface": {
+      "inputs": [
+        {
+          "name": "Nivel",
+          "type": "REAL"
+        },
+        {
+          "name": "Habilitado",
+          "type": "BOOL"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Bomba",
+          "type": "BOOL"
+        }
+      ],
+      "statics": []
+    },
+    "networks": [
+      {
+        "title": "Arranque bajo el mínimo",
+        "conditions": [
+          {
+            "instruction": "NO",
+            "operand": "Habilitado"
+          },
+          {
+            "instruction": "LT",
+            "left": "Nivel",
+            "right": "20.0"
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "SET",
+            "operand": "Bomba"
+          }
+        ]
+      },
+      {
+        "title": "Paro sobre el máximo o sin habilitación",
+        "conditions": [
+          {
+            "instruction": "OR",
+            "branches": [
+              [
+                {
+                  "instruction": "GE",
+                  "left": "Nivel",
+                  "right": "80.0"
+                }
+              ],
+              [
+                {
+                  "instruction": "NC",
+                  "operand": "Habilitado"
+                }
+              ]
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "instruction": "RESET",
+            "operand": "Bomba"
+          }
+        ]
+      }
+    ]
+  },
+  "unchanged_networks": [
+    1,
+    2
+  ],
+  "wrong_fails": "simulation",
+  "ladder_test": {
+    "steps": [
+      {
+        "note": "Habilitado con el tanque a media altura",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitado": true,
+          "Nivel": 50.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Baja del mínimo",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 19.5
+        },
+        "expected": {
+          "Bomba": true
+        }
+      },
+      {
+        "note": "El sensor falla: la bomba se para",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": -1.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "El sensor vuelve con el tanque bajo",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 10.0
+        },
+        "expected": {
+          "Bomba": true
+        }
+      },
+      {
+        "note": "Llega al máximo",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 80.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Baja a media altura: sigue parada",
+        "advance_ms": 100,
+        "inputs": {
+          "Nivel": 50.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      },
+      {
+        "note": "Se deshabilita con el tanque bajo",
+        "advance_ms": 100,
+        "inputs": {
+          "Habilitado": false,
+          "Nivel": 5.0
+        },
+        "expected": {
+          "Bomba": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Nivel_Histeresis",
+  "description": "Control de nivel de un tanque con histéresis.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Nivel",
+        "type": "REAL"
+      },
+      {
+        "name": "Habilitado",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Bomba",
+        "type": "BOOL"
+      }
+    ],
+    "statics": []
+  },
+  "networks": [
+    {
+      "title": "Arranque bajo el mínimo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Habilitado"
+        },
+        {
+          "instruction": "LT",
+          "left": "Nivel",
+          "right": "20.0"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "SET",
+          "operand": "Bomba"
+        }
+      ]
+    },
+    {
+      "title": "Paro sobre el máximo o sin habilitación",
+      "conditions": [
+        {
+          "instruction": "OR",
+          "branches": [
+            [
+              {
+                "instruction": "GE",
+                "left": "Nivel",
+                "right": "80.0"
+              }
+            ],
+            [
+              {
+                "instruction": "NC",
+                "operand": "Habilitado"
+              }
+            ]
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "RESET",
+          "operand": "Bomba"
+        }
+      ]
+    }
+  ]
+}

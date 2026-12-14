@@ -1,0 +1,11 @@
+{
+  "platform": "logix",
+  "project_name": "Mezcladora_01",
+  "signals": {
+    "DI": 24,
+    "DO": 10,
+    "AI": 4,
+    "AO": 2
+  },
+  "reserve_percent": 0
+}

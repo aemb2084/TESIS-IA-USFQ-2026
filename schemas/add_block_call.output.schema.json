@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/add_block_call.output.schema.json",
+  "title": "add_block_call output",
+  "description": "Output of the add_block_call tool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "added",
+    "created",
+    "errors"
+  ],
+  "properties": {
+    "added": {
+      "type": "boolean"
+    },
+    "network": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of the new network (TIA, from 1) or rung (Logix, from 0); absent when nothing was added."
+    },
+    "created": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "What the call created, e.g. block:Motor, instance:Motor_01, program:MainProgram."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "plc_error.schema.json"
+      }
+    }
+  }
+}

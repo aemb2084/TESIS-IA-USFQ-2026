@@ -1,0 +1,79 @@
+# Versioned defaults for the agent, the servers and the evaluation harness.
+# No secrets here: ANTHROPIC_API_KEY and PLC_TIA_CPU_PASSWORD come from environment
+# variables or from plc-agent.local.toml, which git ignores and which is applied on top of this
+# file, table by table.
+
+[model]
+# Fixed for every run so that the evaluation is comparable.
+id = "claude-opus-5-5"
+# Set explicitly: it is the default of this model, and the evaluation must not depend on a default.
+effort = "medium"
+# Prices in USD per million tokens, used to report the cost of a run (checked 2026-11-17).
+input_usd_per_mtok = 4.0
+output_usd_per_mtok = 20.0
+
+# Other models a run of the bank can name with --model (TESIS-EVAL-MODELO-MENOR). The agent
+# and every result the paper cites as the main evaluation use [model]; these exist to measure
+# the correction loop with a less capable model. Same effort; prices checked 2026-11-19 (the
+# price of Claude Haiku 5.5 is for prompts up to 100K tokens, and the prompts here are shorter).
+[models."claude-haiku-5-5"]
+effort = "medium"
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.50
+
+# Open-weight models served with an OpenAI-compatible API (TESIS-EVAL-MODELOS-ABIERTOS): the
+# same family in a small and a medium size, as Ollama publishes them (tags and sizes checked
+# 2026-11-20: 4.7 GB and 20 GB, 32K context). They run on a machine of the local network, so
+# they cost nothing per token. base_url is the server on this machine; the address of another
+# machine goes in PLC_MODEL_BASE_URL or in plc-agent.local.toml, never here.
+[models."qwen2.5-coder:7b"]
+provider = "openai_compatible"
+base_url = "http://localhost:11434/v1"
+# A refused connection is tried again for up to 10 minutes (TESIS-TASK-C5-CANDIDATOS).
+retries = 20
+retry_wait_seconds = 30
+input_usd_per_mtok = 0.0
+output_usd_per_mtok = 0.0
+
+[models."qwen2.5-coder:32b"]
+provider = "openai_compatible"
+base_url = "http://localhost:11434/v1"
+retries = 20
+retry_wait_seconds = 30
+input_usd_per_mtok = 0.0
+output_usd_per_mtok = 0.0
+
+# Next generation of the same family (TESIS-EVAL-QWEN3-CODER): a mixture of experts with 30B
+# parameters, loaded by the user on the same Ollama server (2026-11-25).
+[models."qwen3-coder:30b"]
+provider = "openai_compatible"
+base_url = "http://localhost:11434/v1"
+retries = 20
+retry_wait_seconds = 30
+input_usd_per_mtok = 0.0
+output_usd_per_mtok = 0.0
+
+[correction_loop]
+# Configuration B of the evaluation uses this limit; configuration A is a single attempt.
+max_iterations = 5
+
+[session]
+# Platform session supervisor (PlcMcp.Common): per-attempt time limit and retries when the
+# engineering software does not answer. Opening TIA Portal V20 took 36 s when it worked and
+# 243 s to 365 s when it failed (measured by the author).
+timeout_seconds = 180
+retries = 2
+
+[servers]
+# Build configuration of mcp-tia and mcp-logix that the agent starts (dotnet build PlcMcp.slnx).
+build = "Debug"
+
+[memory]
+# Memory of the project: <project>.plc-agent.json, next to the .ap20 or the .ACD. Only the
+# console writes it (the evaluation harness does not use it). Exchanges kept in the file.
+exchanges = 20
+
+[paths]
+# Folder where projects are created. Empty means Documents\PLC-Agent. Tests and the benchmark
+# use their own folder (eval/work), never a project of the user.
+work = ""

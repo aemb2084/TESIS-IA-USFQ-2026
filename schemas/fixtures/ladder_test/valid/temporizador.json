@@ -1,0 +1,46 @@
+{
+  "scan_ms": 10,
+  "steps": [
+    {
+      "note": "Se pulsa arranque",
+      "advance_ms": 100,
+      "inputs": {
+        "Arranque": true
+      },
+      "expected": {
+        "Motor": false,
+        "Enclavado": true
+      }
+    },
+    {
+      "note": "Se suelta; faltan 100 ms para los 5 s",
+      "advance_ms": 4800,
+      "inputs": {
+        "Arranque": false
+      },
+      "expected": {
+        "Motor": false
+      }
+    },
+    {
+      "note": "Pasan los 5 s",
+      "advance_ms": 200,
+      "inputs": {},
+      "expected": {
+        "Motor": true,
+        "Retardo.Q": true
+      }
+    },
+    {
+      "note": "Paro",
+      "advance_ms": 50,
+      "inputs": {
+        "Paro": true
+      },
+      "expected": {
+        "Motor": false,
+        "Enclavado": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "name": "Todas_Las_Instrucciones",
+  "description": "Bloque de prueba que usa todas las instrucciones del Ladder neutral.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Marcha",
+        "type": "BOOL"
+      },
+      {
+        "name": "Paro",
+        "type": "BOOL"
+      },
+      {
+        "name": "Pulso",
+        "type": "BOOL"
+      },
+      {
+        "name": "Carga",
+        "type": "BOOL"
+      },
+      {
+        "name": "Valor",
+        "type": "INT"
+      },
+      {
+        "name": "Caudal",
+        "type": "REAL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Activo",
+        "type": "BOOL"
+      },
+      {
+        "name": "Aviso",
+        "type": "BOOL"
+      },
+      {
+        "name": "Fin",
+        "type": "BOOL"
+      },
+      {
+        "name": "Vacio",
+        "type": "BOOL"
+      },
+      {
+        "name": "Resultado",
+        "type": "INT"
+      },
+      {
+        "name": "Total",
+        "type": "DINT"
+      },
+      {
+        "name": "Promedio",
+        "type": "REAL"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Mem_Subida",
+        "type": "BOOL"
+      },
+      {
+        "name": "Mem_Bajada",
+        "type": "BOOL"
+      },
+      {
+        "name": "Enclavado",
+        "type": "BOOL",
+        "initial": false
+      },
+      {
+        "name": "Retardo_On",
+        "type": "TIMER"
+      },
+      {
+        "name": "Retardo_Off",
+        "type": "TIMER"
+      },
+      {
+        "name": "Cuenta_Arriba",
+        "type": "COUNTER"
+      },
+      {
+        "name": "Cuenta_Abajo",
+        "type": "COUNTER"
+      },
+      {
+        "name": "Limite",
+        "type": "INT",
+        "initial": 100
+      },
+      {
+        "name": "Factor",
+        "type": "REAL",
+        "initial": 1.5
+      },
+      {
+        "name": "Espera",
+        "type": "TIME",
+        "initial": 2000
+      },
+      {
+        "name": "Parcial",
+        "type": "DINT"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Enclavar con el flanco de subida",
+      "conditions": [
+        {
+          "instruction": "P",
+          "operand": "Marcha",
+          "memory": "Mem_Subida"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "SET",
+          "operand": "Enclavado"
+        }
+      ]
+    },
+    {
+      "title": "Desenclavar con el paro o con el flanco de bajada del pulso",
+      "conditions": [
+        {
+          "instruction": "OR",
+          "branches": [
+            [
+              {
+                "instruction": "NO",
+                "operand": "Paro"
+              }
+            ],
+            [
+              {
+                "instruction": "N",
+                "operand": "Pulso",
+                "memory": "Mem_Bajada"
+              }
+            ]
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "RESET",
+          "operand": "Enclavado"
+        }
+      ]
+    },
+    {
+      "title": "Retardo a la conexión",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Enclavado"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TON",
+          "instance": "Retardo_On",
+          "preset_ms": 3000
+        }
+      ]
+    },
+    {
+      "title": "Retardo a la desconexión",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Retardo_On.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "TOF",
+          "instance": "Retardo_Off",
+          "preset_ms": 1500
+        }
+      ]
+    },
+    {
+      "title": "Activo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Retardo_Off.Q"
+        },
+        {
+          "instruction": "NC",
+          "operand": "Paro"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Activo"
+        }
+      ]
+    },
+    {
+      "title": "Aviso mientras se espera",
+      "conditions": [
+        {
+          "instruction": "GE",
+          "left": "Retardo_On.ET",
+          "right": "Espera"
+        },
+        {
+          "instruction": "LT",
+          "left": "Retardo_On.ET",
+          "right": "3000"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Aviso"
+        }
+      ]
+    },
+    {
+      "title": "Contar pulsos",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Pulso"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "CTU",
+          "instance": "Cuenta_Arriba",
+          "preset": 5,
+          "reset": "Carga"
+        }
+      ]
+    },
+    {
+      "title": "Descontar pulsos",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Pulso"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "CTD",
+          "instance": "Cuenta_Abajo",
+          "preset": 3,
+          "reset": "Carga"
+        }
+      ]
+    },
+    {
+      "title": "Fin de la cuenta",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Cuenta_Arriba.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Fin"
+        }
+      ]
+    },
+    {
+      "title": "Cuenta agotada",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Cuenta_Abajo.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Vacio"
+        }
+      ]
+    },
+    {
+      "title": "Comparaciones de enteros",
+      "conditions": [
+        {
+          "instruction": "NE",
+          "left": "Valor",
+          "right": "0"
+        },
+        {
+          "instruction": "LE",
+          "left": "Valor",
+          "right": "Limite"
+        },
+        {
+          "instruction": "OR",
+          "branches": [
+            [
+              {
+                "instruction": "EQ",
+                "left": "Cuenta_Arriba.CV",
+                "right": "2"
+              }
+            ],
+            [
+              {
+                "instruction": "GT",
+                "left": "Valor",
+                "right": "10"
+              }
+            ]
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "SUB",
+          "in1": "Limite",
+          "in2": "Valor",
+          "out": "Resultado"
+        },
+        {
+          "instruction": "MUL",
+          "in1": "Valor",
+          "in2": "2",
+          "out": "Parcial"
+        }
+      ]
+    },
+    {
+      "title": "Acumular",
+      "conditions": [
+        {
+          "instruction": "NC",
+          "operand": "Carga"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "ADD",
+          "in1": "Total",
+          "in2": "Parcial",
+          "out": "Total"
+        }
+      ]
+    },
+    {
+      "title": "Poner el total en cero",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Carga"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "MOVE",
+          "in": "0",
+          "out": "Total"
+        }
+      ]
+    },
+    {
+      "title": "Promedio con reales",
+      "conditions": [
+        {
+          "instruction": "GT",
+          "left": "Factor",
+          "right": "0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "DIV",
+          "in1": "Caudal",
+          "in2": "Factor",
+          "out": "Promedio"
+        }
+      ]
+    }
+  ]
+}

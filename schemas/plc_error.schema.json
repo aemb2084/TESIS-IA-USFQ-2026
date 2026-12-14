@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tesis-usfq.local/schemas/plc_error.schema.json",
+  "title": "plc_error",
+  "description": "Common error format of the platform servers: never free text. 'message' is for the engineer (Spanish); 'original_message' keeps the manufacturer's text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "location",
+    "kind",
+    "message",
+    "original_message"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "tia",
+        "logix"
+      ],
+      "description": "tia = TIA Portal V20; logix = Studio 5000 V38."
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "type": "string",
+          "description": "Block (TIA) or routine (Logix)."
+        },
+        "network": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Network (TIA) or rung (Logix)."
+        }
+      }
+    },
+    "kind": {
+      "enum": [
+        "hardware",
+        "syntax",
+        "protection",
+        "other"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_message": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/common/">
+    <Project Path="servers/common/PlcMcp.Common/PlcMcp.Common.csproj" />
+    <Project Path="servers/common/PlcMcp.Common.Tests/PlcMcp.Common.Tests.csproj" />
+  </Folder>
+  <Folder Name="/logix/">
+    <Project Path="servers/logix/PlcMcp.Logix/PlcMcp.Logix.csproj" />
+    <Project Path="servers/logix/PlcMcp.Logix.Tests/PlcMcp.Logix.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tia/">
+    <Project Path="servers/tia/PlcMcp.Tia/PlcMcp.Tia.csproj" />
+    <Project Path="servers/tia/PlcMcp.Tia.Tests/PlcMcp.Tia.Tests.csproj" />
+  </Folder>
+</Solution>

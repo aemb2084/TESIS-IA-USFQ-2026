@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result file of a C4 run",
+  "description": "eval/results/c4-<date>-<config>-r<repetition>.json. The paper cites these files; they declare the product version, the model, the date and the cost. The results of C1 and C5 keep their own schemas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability",
+    "version",
+    "model",
+    "date",
+    "config",
+    "repetition",
+    "max_iterations",
+    "cost_usd",
+    "summary",
+    "tasks"
+  ],
+  "properties": {
+    "capability": {
+      "const": "c4"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "config": {
+      "enum": [
+        "A",
+        "B"
+      ],
+      "description": "A = a single proposal of the model; B = the correction loop."
+    },
+    "repetition": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tasks",
+        "passed",
+        "compiled",
+        "functional_passed",
+        "collateral_free",
+        "first_attempt",
+        "mean_iterations",
+        "rejections_by_source"
+      ],
+      "properties": {
+        "tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Compiled, passed the simulation and kept every network the task requires unchanged."
+        },
+        "compiled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "functional_passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_attempt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Solved by the first proposal of the model."
+        },
+        "mean_iterations": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Over the solved tasks."
+        },
+        "rejections_by_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contract",
+            "collateral",
+            "verifier",
+            "import",
+            "compiler",
+            "simulation"
+          ],
+          "properties": {
+            "contract": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "collateral": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "verifier": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "import": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "compiler": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "simulation": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "collateral_free": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Tasks whose last proposed block keeps every network the task requires unchanged."
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "problem",
+          "platform",
+          "kind",
+          "passed",
+          "compiled",
+          "functional_passed",
+          "collateral_free",
+          "status",
+          "reason",
+          "iterations",
+          "rejections",
+          "edit",
+          "restored",
+          "seconds",
+          "cost_usd"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^c4-(tia|logix)-[0-9]{2}$"
+          },
+          "problem": {
+            "type": "string",
+            "pattern": "^c4-[0-9]{2}$"
+          },
+          "platform": {
+            "enum": [
+              "tia",
+              "logix"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "parametro",
+              "condicion",
+              "agregar_red",
+              "quitar_red",
+              "dos_redes"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "compiled": {
+            "type": "boolean"
+          },
+          "functional_passed": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "null when the simulation was not reached."
+          },
+          "collateral_free": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the last proposed block keeps every network the task requires unchanged; null when the model proposed no block."
+          },
+          "status": {
+            "enum": [
+              "compiled",
+              "not_compiled",
+              "not_correct",
+              "needs_engineer",
+              "cancelled",
+              "not_editable",
+              "not_verified",
+              "project_not_created",
+              "error"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "iterations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rejections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "iteration",
+                "source",
+                "errors"
+              ],
+              "properties": {
+                "iteration": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "source": {
+                  "enum": [
+                    "contract",
+                    "collateral",
+                    "verifier",
+                    "import",
+                    "compiler",
+                    "simulation"
+                  ]
+                },
+                "errors": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "edit": {
+            "description": "What code found the last checked proposal changes: numbers from 1 of the networks changed and removed (of the starting block) and added (of the edited block), and the internal variables that change. null when no proposal reached that stage.",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "changed",
+                  "added",
+                  "removed",
+                  "statics"
+                ],
+                "properties": {
+                  "changed": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "added": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "removed": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "statics": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "restored": {
+            "type": "boolean",
+            "description": "Whether the starting block was imported again because the edit did not end well."
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cost_usd": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

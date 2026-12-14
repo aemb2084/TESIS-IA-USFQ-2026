@@ -1,0 +1,13 @@
+{
+  "expected_path": "/platform",
+  "instance": {
+    "platform": "s7",
+    "location": {
+      "block": "Motor_FC",
+      "network": 2
+    },
+    "kind": "syntax",
+    "message": "Operando no definido",
+    "original_message": "Operand \"Arranque\" is not defined"
+  }
+}

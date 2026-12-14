@@ -1,0 +1,13 @@
+{
+  "expected_path": "/steps/0/advance_ms",
+  "instance": {
+    "steps": [
+      {
+        "note": "x",
+        "advance_ms": -1,
+        "inputs": {},
+        "expected": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "capability": "c4",
+  "version": "0.24.0",
+  "model": "claude-opus-5-5",
+  "date": "2026-11-19T03:32:15Z",
+  "config": "B",
+  "repetition": 1,
+  "max_iterations": 5,
+  "cost_usd": 0.042792,
+  "summary": {
+    "tasks": 1,
+    "passed": 1,
+    "compiled": 1,
+    "functional_passed": 1,
+    "collateral_free": 1,
+    "first_attempt": 1,
+    "mean_iterations": 1.0,
+    "rejections_by_source": {
+      "contract": 0,
+      "collateral": 0,
+      "verifier": 0,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "c4-tia-01",
+      "problem": "c4-01",
+      "platform": "tia",
+      "kind": "parametro",
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "collateral_free": true,
+      "status": "compiled",
+      "reason": "compila, pasa la simulación y no tiene cambios colaterales",
+      "iterations": 1,
+      "rejections": [],
+      "edit": {
+        "changed": [
+          2
+        ],
+        "added": [],
+        "removed": [],
+        "statics": []
+      },
+      "restored": false,
+      "seconds": 98.53,
+      "cost_usd": 0.042792
+    }
+  ]
+}

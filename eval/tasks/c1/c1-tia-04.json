@@ -1,0 +1,14 @@
+{
+  "id": "c1-tia-04",
+  "platform": "tia",
+  "prompt": "Proyecto Horno_Tratamiento para un S7-1500: 10 entradas analógicas y 5 salidas analógicas, más 15 % de reserva. No hay señales digitales.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 0,
+      "DO": 0,
+      "AI": 12,
+      "AO": 6
+    }
+  }
+}

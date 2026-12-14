@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- mcp-logix: Studio 5000 V38 through the Logix Designer SDK 2.01 C# client. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>PlcMcp.Logix</RootNamespace>
+    <!-- The SDK ships its client as a NuGet package in its install folder. -->
+    <RestoreAdditionalProjectSources>$(LOGIX_SDK_DIR)\dotnet</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\common\PlcMcp.Common\PlcMcp.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="RockwellAutomation.LogixDesigner.CSClient" />
+  </ItemGroup>
+  <Target Name="CheckLogixSdkFolder" BeforeTargets="Restore;_GenerateRestoreProjectSpec">
+    <Error Condition="!Exists('$(LOGIX_SDK_DIR)\dotnet')"
+           Text="Logix Designer SDK not found in '$(LOGIX_SDK_DIR)'. Set LOGIX_SDK_DIR to the folder that holds dotnet\RockwellAutomation.LogixDesigner.CSClient.*.nupkg." />
+  </Target>
+</Project>

@@ -1,0 +1,14 @@
+{
+  "id": "c1-tia-03",
+  "platform": "tia",
+  "prompt": "Crea en TIA Portal el proyecto Banda_Transportadora con 32 DI y 32 DO. Sin reserva.",
+  "expected": {
+    "fits": true,
+    "required": {
+      "DI": 32,
+      "DO": 32,
+      "AI": 0,
+      "AO": 0
+    }
+  }
+}

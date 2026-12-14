@@ -1,0 +1,15 @@
+{
+  "expected_path": "/updated/0/renamed",
+  "instance": {
+    "updated": [
+      {
+        "name": "DI_005",
+        "new_name": "X",
+        "renamed": "sí",
+        "commented": false
+      }
+    ],
+    "not_updated": [],
+    "errors": []
+  }
+}

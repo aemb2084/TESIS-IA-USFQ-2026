@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result file of a C1 run",
+  "description": "eval/results/c1-<date>-<config>.json. The paper cites these files; they declare the product version, the model, the date and the cost.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "model",
+    "date",
+    "config",
+    "max_iterations",
+    "cost_usd",
+    "summary",
+    "tasks"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "config": {
+      "enum": [
+        "A",
+        "B"
+      ],
+      "description": "A = a single attempt; B = the correction loop."
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tasks",
+        "passed",
+        "compiled",
+        "mean_iterations"
+      ],
+      "properties": {
+        "tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compiled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_iterations": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "platform",
+          "expected_fits",
+          "passed",
+          "status",
+          "reason",
+          "iterations",
+          "seconds",
+          "cost_usd"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "platform": {
+            "enum": [
+              "tia",
+              "logix"
+            ]
+          },
+          "expected_fits": {
+            "type": "boolean"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "iterations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cost_usd": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

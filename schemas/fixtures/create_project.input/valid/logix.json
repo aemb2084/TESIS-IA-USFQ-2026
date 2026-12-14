@@ -1,0 +1,79 @@
+{
+  "project_model": {
+    "platform": "logix",
+    "project_name": "Mezcladora_01",
+    "controller": {
+      "catalog_ref": "1756-L85E",
+      "firmware": "38",
+      "ip": "192.168.1.10"
+    },
+    "rack": {
+      "catalog_ref": "1756-A17",
+      "slots": 17
+    },
+    "modules": [
+      {
+        "slot": 1,
+        "catalog_ref": "1756-IB16D",
+        "kind": "DI",
+        "channels": 16
+      },
+      {
+        "slot": 2,
+        "catalog_ref": "1756-OB16D",
+        "kind": "DO",
+        "channels": 16
+      },
+      {
+        "slot": 3,
+        "catalog_ref": "1756-IF6I",
+        "kind": "AI",
+        "channels": 6
+      },
+      {
+        "slot": 4,
+        "catalog_ref": "1756-OF6CI",
+        "kind": "AO",
+        "channels": 6
+      }
+    ],
+    "tags": [
+      {
+        "name": "DI_000",
+        "kind": "DI",
+        "slot": 1,
+        "channel": 0,
+        "reserve": false
+      },
+      {
+        "name": "DI_001",
+        "kind": "DI",
+        "slot": 1,
+        "channel": 1,
+        "reserve": true
+      },
+      {
+        "name": "DO_000",
+        "kind": "DO",
+        "slot": 2,
+        "channel": 0,
+        "reserve": false
+      },
+      {
+        "name": "AI_000",
+        "kind": "AI",
+        "slot": 3,
+        "channel": 0,
+        "reserve": false
+      },
+      {
+        "name": "AO_000",
+        "kind": "AO",
+        "slot": 4,
+        "channel": 0,
+        "reserve": false
+      }
+    ]
+  },
+  "work_dir": "D:/PLC-Agent/proyectos"
+}

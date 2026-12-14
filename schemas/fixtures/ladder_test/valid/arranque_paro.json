@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "note": "Se pulsa arranque",
+      "advance_ms": 100,
+      "inputs": {
+        "Arranque": true
+      },
+      "expected": {
+        "Motor": true
+      }
+    },
+    {
+      "note": "Se suelta arranque: el motor sigue enclavado",
+      "advance_ms": 100,
+      "inputs": {
+        "Arranque": false
+      },
+      "expected": {
+        "Motor": true
+      }
+    },
+    {
+      "note": "Se pulsa paro",
+      "advance_ms": 100,
+      "inputs": {
+        "Paro": true
+      },
+      "expected": {
+        "Motor": false
+      }
+    },
+    {
+      "note": "Se suelta paro: el motor sigue parado",
+      "advance_ms": 100,
+      "inputs": {
+        "Paro": false
+      },
+      "expected": {
+        "Motor": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Own reference file of TESIS-TASK-C5-FACTIBILIDAD: written by hand for this project. -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="38.01" TargetName="Motor_01" TargetType="Tag" ContainsContext="true" ExportOptions="NoRawData L5KData DecoratedData Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Contexto">
+<Tags Use="Context">
+<Tag Name="Motor_01" TagType="Base" DataType="Motor_AOI" Constant="false" ExternalAccess="Read/Write"/>
+</Tags>
+</Controller>
+</RSLogix5000Content>

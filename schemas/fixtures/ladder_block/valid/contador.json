@@ -1,0 +1,77 @@
+{
+  "name": "Conteo_Piezas",
+  "description": "Cuenta piezas hasta 10 y avisa de lote completo; se reinicia con una entrada.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Sensor",
+        "type": "BOOL"
+      },
+      {
+        "name": "Reinicio",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Lote_Completo",
+        "type": "BOOL"
+      },
+      {
+        "name": "Piezas",
+        "type": "INT"
+      }
+    ],
+    "statics": [
+      {
+        "name": "Contador",
+        "type": "COUNTER"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "title": "Conteo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Sensor"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "CTU",
+          "instance": "Contador",
+          "preset": 10,
+          "reset": "Reinicio"
+        }
+      ]
+    },
+    {
+      "title": "Lote completo",
+      "conditions": [
+        {
+          "instruction": "NO",
+          "operand": "Contador.Q"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Lote_Completo"
+        }
+      ]
+    },
+    {
+      "title": "Piezas contadas",
+      "conditions": [],
+      "outputs": [
+        {
+          "instruction": "MOVE",
+          "in": "Contador.CV",
+          "out": "Piezas"
+        }
+      ]
+    }
+  ]
+}

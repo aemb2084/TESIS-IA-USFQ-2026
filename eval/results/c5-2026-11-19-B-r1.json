@@ -1,0 +1,67 @@
+{
+  "capability": "c5",
+  "version": "0.24.0",
+  "model": "claude-haiku-5-5",
+  "date": "2026-11-19T14:32:31Z",
+  "config": "B",
+  "repetition": 1,
+  "max_iterations": 5,
+  "cost_usd": 0.009562,
+  "summary": {
+    "tasks": 2,
+    "passed": 2,
+    "compiled": 2,
+    "functional_passed": 2,
+    "first_attempt": 1,
+    "mean_iterations": 1.5,
+    "rejections_by_source": {
+      "contract": 0,
+      "verifier": 0,
+      "import": 0,
+      "compiler": 0,
+      "simulation": 1
+    }
+  },
+  "tasks": [
+    {
+      "id": "c5-logix-01",
+      "problem": "c5-01",
+      "platform": "logix",
+      "level": "basico",
+      "uses": [],
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "status": "compiled",
+      "reason": "compila y pasa la simulación",
+      "iterations": 1,
+      "rejections": [],
+      "seconds": 235.58,
+      "cost_usd": 0.001198
+    },
+    {
+      "id": "c5-logix-10",
+      "problem": "c5-10",
+      "platform": "logix",
+      "level": "avanzado",
+      "uses": [
+        "flancos"
+      ],
+      "passed": true,
+      "compiled": true,
+      "functional_passed": true,
+      "status": "compiled",
+      "reason": "compila y pasa la simulación",
+      "iterations": 2,
+      "rejections": [
+        {
+          "iteration": 1,
+          "source": "simulation",
+          "errors": 8
+        }
+      ],
+      "seconds": 195.44,
+      "cost_usd": 0.008364
+    }
+  ]
+}

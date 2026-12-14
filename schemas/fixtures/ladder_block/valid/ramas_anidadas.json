@@ -1,0 +1,86 @@
+{
+  "name": "Permiso_Marcha",
+  "description": "Permiso de marcha con dos niveles de ramas en paralelo.",
+  "interface": {
+    "inputs": [
+      {
+        "name": "Manual",
+        "type": "BOOL"
+      },
+      {
+        "name": "Auto",
+        "type": "BOOL"
+      },
+      {
+        "name": "Local",
+        "type": "BOOL"
+      },
+      {
+        "name": "Remoto",
+        "type": "BOOL"
+      },
+      {
+        "name": "Falla",
+        "type": "BOOL"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "Permiso",
+        "type": "BOOL"
+      }
+    ],
+    "statics": []
+  },
+  "networks": [
+    {
+      "title": "Permiso",
+      "conditions": [
+        {
+          "instruction": "OR",
+          "branches": [
+            [
+              {
+                "instruction": "NO",
+                "operand": "Manual"
+              },
+              {
+                "instruction": "OR",
+                "branches": [
+                  [
+                    {
+                      "instruction": "NO",
+                      "operand": "Local"
+                    }
+                  ],
+                  [
+                    {
+                      "instruction": "NO",
+                      "operand": "Remoto"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "instruction": "NO",
+                "operand": "Auto"
+              }
+            ]
+          ]
+        },
+        {
+          "instruction": "NC",
+          "operand": "Falla"
+        }
+      ],
+      "outputs": [
+        {
+          "instruction": "COIL",
+          "operand": "Permiso"
+        }
+      ]
+    }
+  ]
+}

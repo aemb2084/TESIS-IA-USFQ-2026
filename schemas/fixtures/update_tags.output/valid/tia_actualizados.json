@@ -1,0 +1,18 @@
+{
+  "updated": [
+    {
+      "name": "DI_005",
+      "new_name": "Bomba_Acido_Marcha",
+      "renamed": true,
+      "commented": true
+    },
+    {
+      "name": "DO_005",
+      "new_name": "DO_005",
+      "renamed": false,
+      "commented": true
+    }
+  ],
+  "not_updated": [],
+  "errors": []
+}

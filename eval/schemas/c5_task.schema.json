@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark problem of C5",
+  "description": "One problem of the C5 bank (eval/tasks/c5/c5-NN.json): the engineer's request, the interface the block must have and its functional test. It runs on every platform listed, with the same statement and the same test. ladder_test follows schemas/ladder_test.schema.json and is checked by the simulator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "capability",
+    "level",
+    "title",
+    "uses",
+    "platforms",
+    "prompt",
+    "interface",
+    "ladder_test"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^c5-[0-9]{2}$"
+    },
+    "capability": {
+      "const": "c5"
+    },
+    "level": {
+      "enum": [
+        "basico",
+        "intermedio",
+        "avanzado"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "uses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "flancos",
+          "aritmetica",
+          "movimientos"
+        ]
+      },
+      "description": "Instructions of the wide group the reference solution needs; empty when the base group is enough."
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "tia",
+          "logix"
+        ]
+      }
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 40,
+      "description": "What the engineer types, in Spanish, naming every variable of the interface."
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inputs",
+        "outputs"
+      ],
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$"
+              },
+              "type": {
+                "enum": [
+                  "BOOL",
+                  "INT",
+                  "DINT",
+                  "REAL",
+                  "TIME"
+                ]
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,39}$"
+              },
+              "type": {
+                "enum": [
+                  "BOOL",
+                  "INT",
+                  "DINT",
+                  "REAL",
+                  "TIME"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ladder_test": {
+      "type": "object",
+      "required": [
+        "steps"
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "controller": {
+    "name": "Mezcladora_01",
+    "catalog_ref": "1756-L85E",
+    "firmware": "38",
+    "ip": "192.168.1.10"
+  },
+  "modules": [
+    {
+      "slot": 1,
+      "catalog_ref": "1756-IB16D",
+      "name": "DI_Slot01"
+    },
+    {
+      "slot": 2,
+      "catalog_ref": "1756-OB16D",
+      "name": "DO_Slot02"
+    }
+  ],
+  "tags": [
+    {
+      "name": "DI_000",
+      "type": "",
+      "address": "Local:1:I.Data.0",
+      "scope": "controller"
+    },
+    {
+      "name": "DO_000",
+      "type": "",
+      "address": "Local:2:O.Data.0",
+      "scope": "controller"
+    },
+    {
+      "name": "Motor_01",
+      "type": "Motor_Arranque_Paro",
+      "address": "",
+      "scope": "controller"
+    },
+    {
+      "name": "Contador_Piezas",
+      "type": "DINT",
+      "address": "",
+      "scope": "MainProgram"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "MainProgram",
+      "kind": "program",
+      "language": "",
+      "interface": null
+    },
+    {
+      "name": "MainRoutine",
+      "kind": "routine",
+      "language": "RLL",
+      "program": "MainProgram",
+      "interface": null
+    },
+    {
+      "name": "Motor_Arranque_Paro",
+      "kind": "aoi",
+      "language": "RLL",
+      "interface": {
+        "inputs": [
+          {
+            "name": "Arranque",
+            "type": "BOOL"
+          },
+          {
+            "name": "Paro",
+            "type": "BOOL"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Motor",
+            "type": "BOOL"
+          }
+        ],
+        "statics": []
+      }
+    }
+  ],
+  "errors": []
+}
